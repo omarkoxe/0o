@@ -165,26 +165,48 @@ body:before{
 
 <style id="omarkoxe-jailbreak-toast-style">
 #omarkoxe-jb-toast{
- position:fixed;z-index:2147483647;top:5%;left:50%;
- transform:translateX(-50%);width:92%;max-width:760px;
- box-sizing:border-box;display:flex;align-items:center;gap:22px;
- padding:16px 22px;background:#f1f1f1;color:#171717;
- border:3px solid #244fbd;border-radius:2px;
- box-shadow:0 5px 22px rgba(0,0,0,.55);
- font-family:Arial,sans-serif;font-size:30px;
- font-weight:600;opacity:0;transition:opacity .25s ease;
+ position:fixed;z-index:2147483647;top:16px;right:16px;left:auto;
+ transform:translateY(-14px);width:min(390px,calc(100vw - 32px));
+ box-sizing:border-box;display:flex;align-items:center;gap:13px;
+ padding:13px 16px;color:#f8f4e9;
+ background:linear-gradient(135deg,rgba(13,20,34,.97),rgba(27,35,52,.94));
+ border:1px solid rgba(255,211,112,.78);border-radius:15px;
+ box-shadow:0 10px 34px rgba(0,0,0,.58),0 0 22px rgba(255,190,75,.24),inset 0 0 18px rgba(255,255,255,.035);
+ font-family:Arial,sans-serif;font-size:17px;font-weight:700;letter-spacing:.15px;
+ opacity:0;visibility:hidden;
+ transition:opacity .28s ease,transform .32s ease,visibility .28s ease;
+ backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
 }
-#omarkoxe-jb-toast.ox-toast-show{opacity:1}
-#omarkoxe-jb-toast .ox-toast-icon{
- flex:0 0 76px;width:76px;height:76px;background:#0750a7;
- color:#fff;display:flex;align-items:center;justify-content:center;
- font-size:27px;line-height:1.15;text-align:center;
- border:3px solid #163b85;box-sizing:border-box;
+#omarkoxe-jb-toast.ox-toast-show{
+ opacity:1;visibility:visible;transform:translateY(0);
 }
-#omarkoxe-jb-toast .ox-toast-text{white-space:nowrap}
+#omarkoxe-jb-toast .ox-toast-flag{
+ flex:0 0 43px;width:43px;height:29px;position:relative;overflow:hidden;
+ display:flex;flex-direction:column;border-radius:5px;
+ border:1px solid rgba(255,255,255,.55);
+ box-shadow:0 0 12px rgba(255,255,255,.14);
+}
+#omarkoxe-jb-toast .ox-toast-flag span{display:block;flex:1;width:100%}
+#omarkoxe-jb-toast .ox-flag-red{background:#ed1c24}
+#omarkoxe-jb-toast .ox-flag-white{background:#fff}
+#omarkoxe-jb-toast .ox-flag-green{background:#159447}
+#omarkoxe-jb-toast .ox-flag-sun{
+ position:absolute;left:50%;top:50%;width:11px;height:11px;
+ transform:translate(-50%,-50%);border-radius:50%;
+ background:#f7c843;box-shadow:0 0 0 2px rgba(247,200,67,.15),0 0 7px rgba(247,200,67,.65);
+}
+#omarkoxe-jb-toast .ox-toast-copy{min-width:0;display:flex;flex-direction:column;gap:4px}
+#omarkoxe-jb-toast .ox-toast-text{white-space:normal;line-height:1.2}
+#omarkoxe-jb-toast .ox-toast-sub{
+ color:#d9bd80;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+}
+#msgs.ox-success-hidden{display:none!important}
 @media(max-width:480px){
- #omarkoxe-jb-toast{gap:12px;padding:11px 12px}
- #omarkoxe-jb-toast .ox-toast-icon{flex-basis:58px;width:58px;height:58px;font-size:21px}
+ #omarkoxe-jb-toast{top:10px;right:10px;width:calc(100vw - 20px);gap:11px;padding:11px 13px;font-size:15px}
+ #omarkoxe-jb-toast .ox-toast-flag{flex-basis:39px;width:39px;height:26px}
+}
+@media(prefers-reduced-motion:reduce){
+ #omarkoxe-jb-toast{transition:none}
 }
 </style>
 </head>
@@ -215,13 +237,20 @@ body:before{
    var toast=document.createElement('div');
    toast.id='omarkoxe-jb-toast';
    toast.setAttribute('role','status');
-   var icon=document.createElement('div');
-   icon.className='ox-toast-icon';
-   icon.innerHTML='□ △<br>× ○';
+   var flag=document.createElement('div');
+   flag.className='ox-toast-flag';
+   flag.setAttribute('aria-label','Kurdistan flag');
+   flag.innerHTML='<span class="ox-flag-red"></span><span class="ox-flag-white"></span><span class="ox-flag-green"></span><i class="ox-flag-sun"></i>';
+   var copy=document.createElement('div');
+   copy.className='ox-toast-copy';
    var label=document.createElement('div');
    label.className='ox-toast-text';
-   label.textContent='Jailbroken !! By OmarKoxe';
-   toast.appendChild(icon);toast.appendChild(label);
+   label.textContent='Jailbroken !! By Omarkoxe';
+   var sub=document.createElement('div');
+   sub.className='ox-toast-sub';
+   sub.textContent='Kurdistan • VVIP';
+   copy.appendChild(label);copy.appendChild(sub);
+   toast.appendChild(flag);toast.appendChild(copy);
    document.body.appendChild(toast);
    setTimeout(function(){toast.classList.add('ox-toast-show');},30);
    setTimeout(function(){
@@ -233,7 +262,9 @@ body:before{
    if(stopped)return;
    var t=(document.body&&document.body.innerText||'').toLowerCase();
    if(t.indexOf('goldhen')!==-1 || t.indexOf('gold hen')!==-1 || t.indexOf('jailbreak successful')!==-1 || t.indexOf('successfully loaded')!==-1){
-     stopped=true;wrap.classList.add('ox-stopped');status.textContent='OMARKOXE • GOLDHEN DETECTED';
+     stopped=true;wrap.classList.add('ox-stopped');status.textContent='OMARKOXE • JAILBREAK COMPLETE';
+     var resultText=document.getElementById('msgs');
+     if(resultText)resultText.classList.add('ox-success-hidden');
      showOmarKoxeToast();
    }
  }
