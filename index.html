@@ -165,49 +165,55 @@ body:before{
 
 <style id="omarkoxe-jailbreak-toast-style">
 #omarkoxe-jb-toast{
- position:fixed;z-index:2147483647;top:16px;right:16px;left:auto;
- transform:translateY(-14px);width:min(390px,calc(100vw - 32px));
- box-sizing:border-box;display:flex;align-items:center;gap:13px;
- padding:13px 16px;color:#f8f4e9;
- background:linear-gradient(135deg,rgba(13,20,34,.97),rgba(27,35,52,.94));
- border:1px solid rgba(255,211,112,.78);border-radius:15px;
- box-shadow:0 10px 34px rgba(0,0,0,.58),0 0 22px rgba(255,190,75,.24),inset 0 0 18px rgba(255,255,255,.035);
- font-family:Arial,sans-serif;font-size:17px;font-weight:700;letter-spacing:.15px;
+ position:fixed;z-index:2147483647;top:5.5%;left:24px;right:auto;
+ transform:translateY(-12px);width:min(570px,calc(100vw - 48px));
+ box-sizing:border-box;display:flex;align-items:center;gap:16px;
+ padding:15px 19px;color:#f8f5ed;
+ background:linear-gradient(110deg,rgba(8,16,31,.98),rgba(20,31,51,.97));
+ border:1.5px solid rgba(232,184,75,.9);border-left:4px solid #e7b84b;
+ border-radius:11px;
+ box-shadow:0 8px 30px rgba(0,0,0,.58),0 0 18px rgba(232,184,75,.25),inset 0 0 16px rgba(255,255,255,.035);
+ font-family:Arial,sans-serif;font-size:22px;font-weight:700;letter-spacing:.1px;
  opacity:0;visibility:hidden;
- transition:opacity .28s ease,transform .32s ease,visibility .28s ease;
- backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+ transition:opacity .25s ease,transform .3s ease,visibility .25s ease;
+ backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
 }
-#omarkoxe-jb-toast.ox-toast-show{
- opacity:1;visibility:visible;transform:translateY(0);
+#omarkoxe-jb-toast.ox-toast-show{opacity:1;visibility:visible;transform:translateY(0)}
+#omarkoxe-jb-toast .ox-toast-ps{
+ flex:0 0 66px;width:66px;height:66px;box-sizing:border-box;
+ display:flex;align-items:center;justify-content:center;
+ color:#f2c65e;font-family:Arial,sans-serif;font-size:23px;
+ line-height:1.08;text-align:center;letter-spacing:1px;
+ background:linear-gradient(145deg,#182c4c,#09172c);
+ border:2px solid #d9a83d;border-radius:7px;
+ box-shadow:0 0 13px rgba(230,179,68,.32),inset 0 0 12px rgba(255,210,100,.12);
+ text-shadow:0 0 8px rgba(255,205,90,.65);
 }
+#omarkoxe-jb-toast .ox-toast-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:6px}
+#omarkoxe-jb-toast .ox-toast-text{white-space:normal;line-height:1.22;font-size:22px}
+#omarkoxe-jb-toast .ox-toast-sub{color:#e5bd69;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
 #omarkoxe-jb-toast .ox-toast-flag{
- flex:0 0 43px;width:43px;height:29px;position:relative;overflow:hidden;
- display:flex;flex-direction:column;border-radius:5px;
- border:1px solid rgba(255,255,255,.55);
- box-shadow:0 0 12px rgba(255,255,255,.14);
+ flex:0 0 42px;width:42px;height:28px;position:relative;overflow:hidden;
+ display:flex;flex-direction:column;border-radius:4px;
+ border:1px solid rgba(255,255,255,.6);box-shadow:0 0 10px rgba(255,255,255,.12)
 }
 #omarkoxe-jb-toast .ox-toast-flag span{display:block;flex:1;width:100%}
 #omarkoxe-jb-toast .ox-flag-red{background:#ed1c24}
 #omarkoxe-jb-toast .ox-flag-white{background:#fff}
 #omarkoxe-jb-toast .ox-flag-green{background:#159447}
 #omarkoxe-jb-toast .ox-flag-sun{
- position:absolute;left:50%;top:50%;width:11px;height:11px;
+ position:absolute;left:50%;top:50%;width:10px;height:10px;
  transform:translate(-50%,-50%);border-radius:50%;
- background:#f7c843;box-shadow:0 0 0 2px rgba(247,200,67,.15),0 0 7px rgba(247,200,67,.65);
-}
-#omarkoxe-jb-toast .ox-toast-copy{min-width:0;display:flex;flex-direction:column;gap:4px}
-#omarkoxe-jb-toast .ox-toast-text{white-space:normal;line-height:1.2}
-#omarkoxe-jb-toast .ox-toast-sub{
- color:#d9bd80;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+ background:#f4c542;box-shadow:0 0 7px rgba(244,197,66,.8)
 }
 #msgs.ox-success-hidden{display:none!important}
-@media(max-width:480px){
- #omarkoxe-jb-toast{top:10px;right:10px;width:calc(100vw - 20px);gap:11px;padding:11px 13px;font-size:15px}
- #omarkoxe-jb-toast .ox-toast-flag{flex-basis:39px;width:39px;height:26px}
+@media(max-width:600px){
+ #omarkoxe-jb-toast{top:4.5%;left:12px;width:calc(100vw - 24px);gap:10px;padding:11px 12px;font-size:18px}
+ #omarkoxe-jb-toast .ox-toast-ps{flex-basis:52px;width:52px;height:52px;font-size:19px}
+ #omarkoxe-jb-toast .ox-toast-text{font-size:18px}
+ #omarkoxe-jb-toast .ox-toast-flag{flex-basis:34px;width:34px;height:23px}
 }
-@media(prefers-reduced-motion:reduce){
- #omarkoxe-jb-toast{transition:none}
-}
+@media(prefers-reduced-motion:reduce){#omarkoxe-jb-toast{transition:none}}
 </style>
 </head>
 <body>
@@ -237,10 +243,10 @@ body:before{
    var toast=document.createElement('div');
    toast.id='omarkoxe-jb-toast';
    toast.setAttribute('role','status');
-   var flag=document.createElement('div');
-   flag.className='ox-toast-flag';
-   flag.setAttribute('aria-label','Kurdistan flag');
-   flag.innerHTML='<span class="ox-flag-red"></span><span class="ox-flag-white"></span><span class="ox-flag-green"></span><i class="ox-flag-sun"></i>';
+   var ps=document.createElement('div');
+   ps.className='ox-toast-ps';
+   ps.setAttribute('aria-label','PlayStation symbols');
+   ps.innerHTML='□ △<br>× ○';
    var copy=document.createElement('div');
    copy.className='ox-toast-copy';
    var label=document.createElement('div');
@@ -248,9 +254,13 @@ body:before{
    label.textContent='Jailbroken !! By Omarkoxe';
    var sub=document.createElement('div');
    sub.className='ox-toast-sub';
-   sub.textContent='Kurdistan • VVIP';
+   sub.textContent='OMARKOXE • VVIP';
    copy.appendChild(label);copy.appendChild(sub);
-   toast.appendChild(flag);toast.appendChild(copy);
+   var flag=document.createElement('div');
+   flag.className='ox-toast-flag';
+   flag.setAttribute('aria-label','Kurdistan flag');
+   flag.innerHTML='<span class="ox-flag-red"></span><span class="ox-flag-white"></span><span class="ox-flag-green"></span><i class="ox-flag-sun"></i>';
+   toast.appendChild(ps);toast.appendChild(copy);toast.appendChild(flag);
    document.body.appendChild(toast);
    setTimeout(function(){toast.classList.add('ox-toast-show');},30);
    setTimeout(function(){
