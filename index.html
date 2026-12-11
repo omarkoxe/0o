@@ -229,7 +229,7 @@ body:before{
 (function(){
   var wrap=document.getElementById('ox-orbit-wrap');
   var status=document.getElementById('ox-status');
-  var shown=false, timer=null, msgObserver=null, bodyObserver=null;
+  var shown=false, msgObserver=null;
 
   function showNotice(){
     if(shown)return;
@@ -237,11 +237,12 @@ body:before{
     if(wrap)wrap.classList.add('ox-stopped');
     if(status)status.textContent='OMARKOXE • JAILBREAK COMPLETE';
 
-    // Show the Omarkoxe name immediately when the host reports success.
-    // No delay: first-run and already-active success messages use the same path.
-    timer=setTimeout(function(){
-      if(document.getElementById('omarkoxe-jb-toast'))return;
-      var toast=document.createElement('div');
+    // Build and reveal the toast immediately in the success-mutation callback.
+    // Deliberately avoid setTimeout(0) and requestAnimationFrame: PS4 WebKit
+    // may pause timers/animation frames around the first exploit run.
+    var toast=document.getElementById('omarkoxe-jb-toast');
+    if(!toast){
+      toast=document.createElement('div');
       toast.id='omarkoxe-jb-toast';
       toast.setAttribute('role','status');
       toast.setAttribute('aria-live','polite');
@@ -268,24 +269,15 @@ body:before{
 
       toast.appendChild(ps);toast.appendChild(copy);toast.appendChild(flag);
       document.body.appendChild(toast);
-      requestAnimationFrame(function(){
-        requestAnimationFrame(function(){toast.classList.add('ox-toast-show');});
-      });
-      setTimeout(function(){
-        toast.classList.remove('ox-toast-show');
-        setTimeout(function(){if(toast.parentNode)toast.parentNode.removeChild(toast);},350);
-      },5000);
-    },0);
+    }
+    toast.classList.add('ox-toast-show');
   }
 
   function inspectMessage(el){
     if(!el || shown)return;
     var t=(el.textContent||el.innerText||'').replace(/\s+/g,' ').trim().toLowerCase();
-
-    // These are the exact success strings used by this host's loader files.
-    var firstRun = t.indexOf('goldhen loaded press (ps) to exit') !== -1;
-    var alreadyActive = t.indexOf('goldhen is already loaded') !== -1;
-
+    var firstRun=t.indexOf('goldhen loaded press (ps) to exit')!==-1;
+    var alreadyActive=t.indexOf('goldhen is already loaded')!==-1;
     if(firstRun || alreadyActive)showNotice();
   }
 
@@ -298,10 +290,9 @@ body:before{
     }
   }
 
-  // Attach now, and also handle cases where the status element is added later.
   attachToMessages();
   if(!msgObserver){
-    bodyObserver=new MutationObserver(attachToMessages);
+    var bodyObserver=new MutationObserver(attachToMessages);
     bodyObserver.observe(document.documentElement,{childList:true,subtree:true});
   }
 })();
