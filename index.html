@@ -179,122 +179,76 @@ body:before{
     </script>
     <br><br><br><br><br><br><br>
     <h1 id="msgs" style="font-size: 30px; margin-top: 77px; margin-bottom: 455px; text-align: center; font-family: sans-serif; line-height: 1.5;">Detecting system...</h1>
-
-<style id="omarkoxe-success-toast-style">
-#omarkoxe-jb-toast{
- position:fixed;z-index:2147483647;top:5.5%;left:24px;right:auto;
- width:min(570px,calc(100vw - 48px));box-sizing:border-box;
- display:flex;align-items:center;gap:16px;padding:15px 19px;
- color:#f8f5ed;background:linear-gradient(110deg,rgba(8,16,31,.98),rgba(20,31,51,.97));
- border:1.5px solid rgba(232,184,75,.9);border-left:4px solid #e7b84b;
- border-radius:11px;box-shadow:0 8px 30px rgba(0,0,0,.58),0 0 18px rgba(232,184,75,.25);
- font-family:Arial,sans-serif;font-size:22px;font-weight:700;
- opacity:0;visibility:hidden;pointer-events:none;
- transform:translateY(-10px);
- transition:opacity .25s ease,transform .3s ease,visibility .25s ease;
-}
-#omarkoxe-jb-toast.ox-toast-show{opacity:1;visibility:visible;transform:translateY(0)}
-#omarkoxe-jb-toast .ox-toast-ps{
- flex:0 0 66px;width:66px;height:66px;box-sizing:border-box;
- display:flex;align-items:center;justify-content:center;
- color:#f2c65e;font-size:23px;line-height:1.08;text-align:center;
- background:linear-gradient(145deg,#182c4c,#09172c);
- border:2px solid #d9a83d;border-radius:7px;
- box-shadow:0 0 13px rgba(230,179,68,.32);text-shadow:0 0 8px rgba(255,205,90,.65)
-}
-#omarkoxe-jb-toast .ox-toast-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:6px}
-#omarkoxe-jb-toast .ox-toast-text{white-space:normal;line-height:1.22;font-size:22px}
-#omarkoxe-jb-toast .ox-toast-sub{color:#e5bd69;font-size:11px;font-weight:700;letter-spacing:2px}
-#omarkoxe-jb-toast .ox-toast-flag{
- flex:0 0 42px;width:42px;height:28px;position:relative;overflow:hidden;
- display:flex;flex-direction:column;border-radius:4px;border:1px solid rgba(255,255,255,.6)
-}
-#omarkoxe-jb-toast .ox-toast-flag span{display:block;flex:1;width:100%}
-#omarkoxe-jb-toast .ox-flag-red{background:#ed1c24}
-#omarkoxe-jb-toast .ox-flag-white{background:#fff}
-#omarkoxe-jb-toast .ox-flag-green{background:#159447}
-#omarkoxe-jb-toast .ox-flag-sun{
- position:absolute;left:50%;top:50%;width:10px;height:10px;transform:translate(-50%,-50%);
- border-radius:50%;background:#f4c542;box-shadow:0 0 7px rgba(244,197,66,.8)
+<style id="omarkoxe-success-toast-style-v2">
+#omarkoxe-jb-toast-v2{
+ position:fixed !important; top:24px !important; left:24px !important;
+ z-index:2147483647 !important; display:block !important;
+ box-sizing:border-box !important; width:520px !important; max-width:calc(100vw - 48px) !important;
+ padding:18px 22px !important; margin:0 !important;
+ background:#101b30 !important; color:#ffffff !important;
+ border:2px solid #e7bd62 !important; border-radius:12px !important;
+ box-shadow:0 4px 24px rgba(0,0,0,.85) !important;
+ font-family:Arial,sans-serif !important; font-size:24px !important;
+ font-weight:bold !important; line-height:1.35 !important;
+ text-align:center !important; text-shadow:0 1px 3px #000 !important;
+ opacity:1 !important; visibility:visible !important;
 }
 @media(max-width:600px){
- #omarkoxe-jb-toast{top:4.5%;left:12px;width:calc(100vw - 24px);gap:10px;padding:11px 12px}
- #omarkoxe-jb-toast .ox-toast-ps{flex-basis:52px;width:52px;height:52px;font-size:19px}
- #omarkoxe-jb-toast .ox-toast-text{font-size:18px}
- #omarkoxe-jb-toast .ox-toast-flag{flex-basis:34px;width:34px;height:23px}
+ #omarkoxe-jb-toast-v2{left:12px !important;top:18px !important;max-width:calc(100vw - 24px) !important;width:520px !important;font-size:20px !important}
 }
-@media(prefers-reduced-motion:reduce){#omarkoxe-jb-toast{transition:none}}
 </style>
-<script id="omarkoxe-vvip-visual-status">
+<script id="omarkoxe-success-toast-v2">
 (function(){
-  var wrap=document.getElementById('ox-orbit-wrap');
-  var status=document.getElementById('ox-status');
-  var shown=false, msgObserver=null;
+  var shown = false;
+  function checkSuccess(){
+    if(shown) return;
+    var msg = document.getElementById('msgs');
+    if(!msg) return;
+    var value = (msg.textContent || msg.innerText || '').replace(/\s+/g,' ').toLowerCase();
+    if(value.indexOf('goldhen loaded press (ps) to exit') === -1 &&
+       value.indexOf('goldhen is already loaded') === -1) return;
 
-  function showNotice(){
-    if(shown)return;
-    shown=true;
-    if(wrap)wrap.classList.add('ox-stopped');
-    if(status)status.textContent='OMARKOXE • JAILBREAK COMPLETE';
-
-    // Build and reveal the toast immediately in the success-mutation callback.
-    // Deliberately avoid setTimeout(0) and requestAnimationFrame: PS4 WebKit
-    // may pause timers/animation frames around the first exploit run.
-    var toast=document.getElementById('omarkoxe-jb-toast');
+    shown = true;
+    var toast = document.getElementById('omarkoxe-jb-toast-v2');
     if(!toast){
-      toast=document.createElement('div');
-      toast.id='omarkoxe-jb-toast';
-      toast.setAttribute('role','status');
-      toast.setAttribute('aria-live','polite');
-
-      var ps=document.createElement('div');
-      ps.className='ox-toast-ps';
-      ps.setAttribute('aria-label','PlayStation symbols');
-      ps.innerHTML='□ △<br>× ○';
-
-      var copy=document.createElement('div');
-      copy.className='ox-toast-copy';
-      var label=document.createElement('div');
-      label.className='ox-toast-text';
-      label.textContent='Jailbroken !! By Omarkoxe';
-      var sub=document.createElement('div');
-      sub.className='ox-toast-sub';
-      sub.textContent='OMARKOXE • VVIP';
-      copy.appendChild(label);copy.appendChild(sub);
-
-      var flag=document.createElement('div');
-      flag.className='ox-toast-flag';
-      flag.setAttribute('aria-label','Kurdistan flag');
-      flag.innerHTML='<span class="ox-flag-red"></span><span class="ox-flag-white"></span><span class="ox-flag-green"></span><i class="ox-flag-sun"></i>';
-
-      toast.appendChild(ps);toast.appendChild(copy);toast.appendChild(flag);
+      toast = document.createElement('div');
+      toast.id = 'omarkoxe-jb-toast-v2';
+      toast.appendChild(document.createTextNode('Jailbroken !! By Omarkoxe'));
       document.body.appendChild(toast);
     }
-    toast.classList.add('ox-toast-show');
   }
 
-  function inspectMessage(el){
-    if(!el || shown)return;
-    var t=(el.textContent||el.innerText||'').replace(/\s+/g,' ').trim().toLowerCase();
-    var firstRun=t.indexOf('goldhen loaded press (ps) to exit')!==-1;
-    var alreadyActive=t.indexOf('goldhen is already loaded')!==-1;
-    if(firstRun || alreadyActive)showNotice();
-  }
-
-  function attachToMessages(){
-    var msg=document.getElementById('msgs');
-    if(msg && !msgObserver){
-      msgObserver=new MutationObserver(function(){inspectMessage(msg);});
-      msgObserver.observe(msg,{childList:true,subtree:true,characterData:true});
-      inspectMessage(msg);
+  function attach(){
+    var msg = document.getElementById('msgs');
+    if(msg && !msg.__omarkoxeToastObserver){
+      var observer = new MutationObserver(checkSuccess);
+      observer.observe(msg,{childList:true,subtree:true,characterData:true});
+      msg.__omarkoxeToastObserver = observer;
+      checkSuccess();
     }
   }
+  attach();
+  var bodyObserver = new MutationObserver(attach);
+  bodyObserver.observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 
-  attachToMessages();
-  if(!msgObserver){
-    var bodyObserver=new MutationObserver(attachToMessages);
-    bodyObserver.observe(document.documentElement,{childList:true,subtree:true});
-  }
+
+<script id="omarkoxe-vvip-visual-status">
+(function(){
+ var wrap=document.getElementById('ox-orbit-wrap'),status=document.getElementById('ox-status');
+ if(!wrap||!status)return;
+ var stopped=false;
+ function check(){
+   if(stopped)return;
+   var t=(document.body&&document.body.innerText||'').toLowerCase();
+   if(t.indexOf('goldhen')!==-1 || t.indexOf('gold hen')!==-1 || t.indexOf('jailbreak successful')!==-1 || t.indexOf('successfully loaded')!==-1){
+     stopped=true;wrap.classList.add('ox-stopped');status.textContent='OMARKOXE • GOLDHEN DETECTED';
+   }
+ }
+ var observer=new MutationObserver(check);
+ observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+ check();
 })();
 </script>
 
