@@ -611,6 +611,10 @@ function notify(msg) {
   const u8 = new TextEncoder().encode(msg);
   request.message.set(u8);
 
+  // Custom OMAR KOXE gold notification icon (PS4 ShellUI supports image URIs).
+  request.use_icon_image_uri = 1;
+  request.icon_uri.set(new TextEncoder().encode(new URL('includes/assets/omarkoxe-notification.png', document.baseURI).href));
+
   const fd = fn.open.invoke('/dev/notification0', 1, 0);
   if (fd < 0) {
     throw new SyscallError('Unable to open /dev/notification0 !!');
