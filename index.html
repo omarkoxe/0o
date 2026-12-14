@@ -62,15 +62,7 @@
     </script>
 </head>
 
-<body class="bg-gray-900 text-white ok-direct-mode">\n    <div id="ok-direct-landing" aria-label="OMAR KOXE VVIP">
-        <div class="ok-direct-halo"></div>
-        <div class="ok-direct-orbit">
-            <i class="ok-direct-orbit-inner"></i>
-            <i class="ok-direct-orbit-core"></i>
-            <span>OMAR KOXE</span>
-        </div>
-    </div>
-
+<body class="bg-gray-900 text-white">
     <main class="mainContainer">
         <section id="initial-screen" class="relative flex flex-col items-center justify-center min-h-screen p-6 transition-opacity duration-700
             opacity-100">
@@ -187,8 +179,11 @@
         <!-- Exploit section -->
         <section id="exploit-main-screen" class="flex w-full bg-gray-900 text-white transition-opacity duration-700">
             <div class="ok-final-screen" aria-label="OMAR KOXE VVIP screen">
-                <div class="ok-final-orbit"><span>OMAR<br>KOXE</span></div>
-                <div class="ok-final-caption">Jailbroken !! by OMAR KOXE</div>
+                <button class="ok-final-orbit" id="okVvipStart" type="button"
+                    aria-label="Start jailbreak with the saved HEN selection"
+                    title="OMAR KOXE — Start">
+                    <span>OMAR<br>KOXE</span>
+                </button>
             </div>
             <div id="exploitContainer" class="grid md:grid-cols-2">
                 <!-- Exploit console panel -->
@@ -886,6 +881,13 @@
     <script src="./includes/js/language.js"></script>
     <script src="./includes/js/autoJbRetry.js"></script>
     <script src="./includes/js/events.js"></script>
+    <script>
+        // VVIP screen is a presentation layer for the existing exploit page.
+        // The center control delegates to WebKitty's original launch handler.
+        document.getElementById('okVvipStart').addEventListener('click', function () {
+            document.getElementById('exploitRun').click();
+        });
+    </script>
     <script src="./includes/js/payloadsHandler.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {

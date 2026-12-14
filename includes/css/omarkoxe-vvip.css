@@ -488,145 +488,105 @@ body.ok-jailbroken .ok-final-orbit::after {
 }
 
 
-/* DIRECT BOOT VVIP LANDING: intentionally replaces the entire WebKitty interface. */
-html, body.ok-direct-mode {
+/* OMAR KOXE VVIP exploit page: replace only the exploit panel visually.
+   The original exploit DOM and handlers remain loaded; the center ring starts them. */
+#exploit-main-screen {
+  position: relative !important;
+  min-height: 100vh !important;
   width: 100% !important;
-  height: 100% !important;
-  min-height: 100% !important;
-  margin: 0 !important;
-  padding: 0 !important;
   overflow: hidden !important;
-  background: #03050b !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #03050b url("../assets/omar-background.jpg") center center / cover no-repeat fixed !important;
 }
-body.ok-direct-mode .mainContainer { display: none !important; }
-#ok-direct-landing {
-  position: fixed;
-  inset: 0;
-  z-index: 2147483000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  isolation: isolate;
-  background-color: #03050b;
-  background-image:
-    linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.08)),
-    url("../assets/omar-background.jpg");
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
-}
-#ok-direct-landing::before {
+#exploit-main-screen::before {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background: radial-gradient(circle at center, rgba(0,0,0,.03) 0 28%, rgba(0,0,0,.10) 70%, rgba(0,0,0,.18) 100%);
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(5,9,20,.08), rgba(1,3,10,.32));
 }
-.ok-direct-halo {
-  position: absolute;
-  width: min(72vmin, 560px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: conic-gradient(from 0deg, transparent, rgba(255,220,125,.25), transparent, rgba(70,255,174,.22), transparent, rgba(255,70,70,.22), transparent);
-  filter: blur(24px);
-  animation: ok-direct-spin 12s linear infinite;
+#exploit-main-screen #exploitContainer { display: none !important; }
+#exploit-main-screen .ok-final-screen {
+  position: relative !important;
+  z-index: 2 !important;
+  display: flex !important;
+  width: 100% !important;
+  min-height: 100vh !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 24px !important;
+  box-sizing: border-box !important;
+  background: radial-gradient(circle, rgba(255,190,65,.10), transparent 52%);
 }
-.ok-direct-orbit {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: clamp(190px, 28vmin, 310px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  isolation: isolate;
-  background:
-    radial-gradient(circle, rgba(7,12,22,.94) 0 48%, rgba(27,20,10,.86) 58%, rgba(255,198,78,.22) 65%, transparent 72%);
-  box-shadow:
-    0 0 18px rgba(255,220,132,.95),
-    0 0 48px rgba(255,180,45,.78),
-    0 0 100px rgba(255,184,55,.42),
-    inset 0 0 36px rgba(255,211,116,.42);
-  animation: ok-direct-breathe 3.4s ease-in-out infinite;
+#exploit-main-screen .ok-final-orbit {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  border: 0 !important;
+  cursor: pointer !important;
+  color: inherit !important;
+  width: clamp(190px, 31vw, 310px) !important;
+  max-width: 72vw !important;
+  aspect-ratio: 1 !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle, rgba(5,8,16,.94) 0 52%, rgba(164,105,24,.36) 58%, rgba(255,213,112,.10) 65%, transparent 72%) !important;
+  box-shadow: 0 0 24px rgba(255,194,68,.85), 0 0 58px rgba(255,174,43,.55), 0 0 110px rgba(255,194,68,.25), inset 0 0 32px rgba(255,215,130,.28) !important;
+  animation: ok-orbit-pulse 3.2s ease-in-out infinite !important;
+  position: relative !important;
+  outline: none !important;
 }
-.ok-direct-orbit::before,
-.ok-direct-orbit::after,
-.ok-direct-orbit-inner,
-.ok-direct-orbit-core {
+#exploit-main-screen .ok-final-orbit::before,
+#exploit-main-screen .ok-final-orbit::after {
   content: "";
   position: absolute;
-  inset: -9px;
+  inset: -8px;
   border-radius: 50%;
   border: 4px solid transparent;
-  border-top-color: #fff6cf;
-  border-right-color: #ffbd45;
-  border-bottom-color: #b66b17;
-  border-left-color: #8effc2;
-  box-shadow: 0 0 15px rgba(255,206,100,.95), inset 0 0 15px rgba(255,206,100,.24);
-  animation: ok-direct-spin 5s linear infinite;
+  border-top-color: #fff8d9;
+  border-right-color: #ffd05b;
+  border-bottom-color: #9c5b13;
+  border-left-color: #f5e1a0;
+  box-shadow: 0 0 14px #ffc34d, 0 0 32px rgba(255,193,70,.75);
+  animation: ok-spin 4.5s linear infinite;
   pointer-events: none;
 }
-.ok-direct-orbit::after {
-  inset: 7px;
+#exploit-main-screen .ok-final-orbit::after {
+  inset: 12px;
   border-width: 2px;
-  border-top-color: #ffffff;
-  border-right-color: #ffdf8a;
-  border-bottom-color: #e64e4e;
-  border-left-color: #48e79a;
-  animation-duration: 8s;
-  animation-direction: reverse;
-  box-shadow: 0 0 18px rgba(80,255,175,.55);
-}
-.ok-direct-orbit-inner {
-  inset: 22px;
-  border-width: 1px;
-  border-top-color: rgba(255,255,255,.95);
-  border-right-color: rgba(75,190,255,.95);
-  border-bottom-color: rgba(255,190,70,.95);
-  border-left-color: rgba(80,255,165,.95);
-  animation-duration: 11s;
+  border-top-color: rgba(255,255,230,.98);
+  border-right-color: rgba(255,187,55,.95);
+  border-bottom-color: rgba(255,232,164,.8);
+  border-left-color: rgba(190,123,30,.95);
+  box-shadow: 0 0 18px rgba(255,205,100,.9), inset 0 0 18px rgba(255,205,100,.25);
+  animation-duration: 7s;
   animation-direction: reverse;
 }
-.ok-direct-orbit-core {
-  inset: 38px;
-  border-width: 1px;
-  border-color: rgba(255,222,148,.35);
-  box-shadow: 0 0 30px rgba(255,190,60,.28), inset 0 0 28px rgba(255,190,60,.18);
-  animation: ok-direct-core 4s ease-in-out infinite;
-}
-.ok-direct-orbit span {
+#exploit-main-screen .ok-final-orbit span {
   position: relative;
-  z-index: 2;
-  max-width: 90%;
-  color: #fff1bd;
-  font: 900 clamp(23px, 4.2vmin, 43px)/1.15 Georgia, "Times New Roman", serif;
-  letter-spacing: .095em;
+  z-index: 1;
+  color: #ffe7a5;
+  font: 800 clamp(22px, 4vw, 36px)/1.12 Georgia, serif;
+  letter-spacing: .12em;
   text-align: center;
-  white-space: nowrap;
-  text-shadow:
-    0 1px 0 #7d4b10,
-    0 2px 0 #5a350c,
-    0 0 8px #fff1bd,
-    0 0 18px #ffc34d,
-    0 0 38px rgba(255,179,42,.95);
+  text-shadow: 0 0 12px #d99a2b, 0 0 28px rgba(255,205,98,.8);
+  pointer-events: none;
 }
-@keyframes ok-direct-spin { to { transform: rotate(360deg); } }
-@keyframes ok-direct-breathe {
-  0%,100% { transform: scale(1); filter: brightness(1); }
-  50% { transform: scale(1.045); filter: brightness(1.28); }
+#exploit-main-screen .ok-final-orbit:focus-visible {
+  box-shadow: 0 0 0 4px rgba(255,231,165,.85), 0 0 58px rgba(255,174,43,.7) !important;
 }
-@keyframes ok-direct-core {
-  0%,100% { opacity: .45; transform: scale(.94); }
-  50% { opacity: 1; transform: scale(1.06); }
+@keyframes ok-orbit-pulse {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.035); filter: brightness(1.2); }
 }
 @media (max-width: 700px) {
-  #ok-direct-landing { background-position: center center; }
-  .ok-direct-orbit { width: min(58vmin, 245px); }
-  .ok-direct-orbit span { font-size: clamp(21px, 5.4vw, 31px); }
+  #exploit-main-screen .ok-final-orbit { width: min(68vw, 250px) !important; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ok-direct-halo, .ok-direct-orbit, .ok-direct-orbit::before,
-  .ok-direct-orbit::after, .ok-direct-orbit-inner, .ok-direct-orbit-core {
-    animation: none !important;
-  }
+  #exploit-main-screen .ok-final-orbit,
+  #exploit-main-screen .ok-final-orbit::before,
+  #exploit-main-screen .ok-final-orbit::after { animation: none !important; }
 }
