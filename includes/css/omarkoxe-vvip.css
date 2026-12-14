@@ -486,3 +486,147 @@ body.ok-jailbroken .ok-final-orbit::after {
     animation: none !important;
   }
 }
+
+
+/* DIRECT BOOT VVIP LANDING: intentionally replaces the entire WebKitty interface. */
+html, body.ok-direct-mode {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #03050b !important;
+}
+body.ok-direct-mode .mainContainer { display: none !important; }
+#ok-direct-landing {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #03050b;
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.08)),
+    url("../assets/omar-background.jpg");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
+#ok-direct-landing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at center, rgba(0,0,0,.03) 0 28%, rgba(0,0,0,.10) 70%, rgba(0,0,0,.18) 100%);
+}
+.ok-direct-halo {
+  position: absolute;
+  width: min(72vmin, 560px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent, rgba(255,220,125,.25), transparent, rgba(70,255,174,.22), transparent, rgba(255,70,70,.22), transparent);
+  filter: blur(24px);
+  animation: ok-direct-spin 12s linear infinite;
+}
+.ok-direct-orbit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(190px, 28vmin, 310px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  isolation: isolate;
+  background:
+    radial-gradient(circle, rgba(7,12,22,.94) 0 48%, rgba(27,20,10,.86) 58%, rgba(255,198,78,.22) 65%, transparent 72%);
+  box-shadow:
+    0 0 18px rgba(255,220,132,.95),
+    0 0 48px rgba(255,180,45,.78),
+    0 0 100px rgba(255,184,55,.42),
+    inset 0 0 36px rgba(255,211,116,.42);
+  animation: ok-direct-breathe 3.4s ease-in-out infinite;
+}
+.ok-direct-orbit::before,
+.ok-direct-orbit::after,
+.ok-direct-orbit-inner,
+.ok-direct-orbit-core {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  border: 4px solid transparent;
+  border-top-color: #fff6cf;
+  border-right-color: #ffbd45;
+  border-bottom-color: #b66b17;
+  border-left-color: #8effc2;
+  box-shadow: 0 0 15px rgba(255,206,100,.95), inset 0 0 15px rgba(255,206,100,.24);
+  animation: ok-direct-spin 5s linear infinite;
+  pointer-events: none;
+}
+.ok-direct-orbit::after {
+  inset: 7px;
+  border-width: 2px;
+  border-top-color: #ffffff;
+  border-right-color: #ffdf8a;
+  border-bottom-color: #e64e4e;
+  border-left-color: #48e79a;
+  animation-duration: 8s;
+  animation-direction: reverse;
+  box-shadow: 0 0 18px rgba(80,255,175,.55);
+}
+.ok-direct-orbit-inner {
+  inset: 22px;
+  border-width: 1px;
+  border-top-color: rgba(255,255,255,.95);
+  border-right-color: rgba(75,190,255,.95);
+  border-bottom-color: rgba(255,190,70,.95);
+  border-left-color: rgba(80,255,165,.95);
+  animation-duration: 11s;
+  animation-direction: reverse;
+}
+.ok-direct-orbit-core {
+  inset: 38px;
+  border-width: 1px;
+  border-color: rgba(255,222,148,.35);
+  box-shadow: 0 0 30px rgba(255,190,60,.28), inset 0 0 28px rgba(255,190,60,.18);
+  animation: ok-direct-core 4s ease-in-out infinite;
+}
+.ok-direct-orbit span {
+  position: relative;
+  z-index: 2;
+  max-width: 90%;
+  color: #fff1bd;
+  font: 900 clamp(23px, 4.2vmin, 43px)/1.15 Georgia, "Times New Roman", serif;
+  letter-spacing: .095em;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow:
+    0 1px 0 #7d4b10,
+    0 2px 0 #5a350c,
+    0 0 8px #fff1bd,
+    0 0 18px #ffc34d,
+    0 0 38px rgba(255,179,42,.95);
+}
+@keyframes ok-direct-spin { to { transform: rotate(360deg); } }
+@keyframes ok-direct-breathe {
+  0%,100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.045); filter: brightness(1.28); }
+}
+@keyframes ok-direct-core {
+  0%,100% { opacity: .45; transform: scale(.94); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+@media (max-width: 700px) {
+  #ok-direct-landing { background-position: center center; }
+  .ok-direct-orbit { width: min(58vmin, 245px); }
+  .ok-direct-orbit span { font-size: clamp(21px, 5.4vw, 31px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ok-direct-halo, .ok-direct-orbit, .ok-direct-orbit::before,
+  .ok-direct-orbit::after, .ok-direct-orbit-inner, .ok-direct-orbit-core {
+    animation: none !important;
+  }
+}
