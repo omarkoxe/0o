@@ -1013,12 +1013,26 @@ function hexdump(addr, len) {
 function notify(msg) {
   const request = NotificationRequest.new();
 
+
+  // Explicit PS4 ShellUI toast fields and custom OMAR KOXE icon.
+
+  request.type = 0;
+
+  request.target_id = -1;
+
+  request.use_icon_image_uri = 1;
+
+
   const u8 = new TextEncoder().encode(msg);
+
   request.message.set(u8);
 
-  // Custom OMAR KOXE gold notification icon (PS4 ShellUI supports image URIs).
-  request.use_icon_image_uri = 1;
-  request.icon_uri.set(new TextEncoder().encode(new URL('includes/assets/omarkoxe-notification.png', document.baseURI).href));
+
+  // ShellUI accepts an HTTP(S) image URI for custom notification icons.
+
+  const iconUrl = new URL('includes/assets/omarkoxe-notification.png', window.location.href).href;
+
+  request.icon_uri.set(new TextEncoder().encode(iconUrl));
 
   const fd = fn.open.invoke('/dev/notification0', 1, 0);
   if (fd < 0) {
