@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# v4
+# v5
 # Generated on 2026-12-10
 
 CACHE:
@@ -94,5 +94,10 @@ CACHE:
 ../../../src/bpf-double-free/webkitExploit_haveABadTime.js
 ../../../src/bpf-double-free/webkitExploit_stackUnitializedRead.js
 
+../../../cache.html
+../../../includes/css/cache.css
+../../../includes/css/omarkoxe-vvip.css
+../../../includes/assets/omarkoxe-crest.png
+../../../includes/assets/omar-background.jpg
 NETWORK:
 *

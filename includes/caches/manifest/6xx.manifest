@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# v4
+# v5
 # Generated on 2026-12-13
 
 CACHE:
@@ -94,5 +94,10 @@ CACHE:
 ../../../src/cssfontface-afterglow-6xx/main.js
 ../../../src/cssfontface-afterglow-6xx/misc.js
 
+../../../cache.html
+../../../includes/css/cache.css
+../../../includes/css/omarkoxe-vvip.css
+../../../includes/assets/omarkoxe-crest.png
+../../../includes/assets/omar-background.jpg
 NETWORK:
 *

@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# v4
+# v5
 # Generated on 2026-11-18
 
 CACHE:
@@ -75,5 +75,10 @@ CACHE:
 ../../../includes/payloads/Linux/linux-512mb.elf
 ../../../includes/payloads/Linux/linux-64mb.elf
 
+../../../cache.html
+../../../includes/css/cache.css
+../../../includes/css/omarkoxe-vvip.css
+../../../includes/assets/omarkoxe-crest.png
+../../../includes/assets/omar-background.jpg
 NETWORK:
 *

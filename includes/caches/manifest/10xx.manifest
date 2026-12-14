@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# v2.4
+# v5
 # Generated on 2026-12-09
 
 CACHE:
@@ -113,5 +113,10 @@ CACHE:
 ../../../src/slopkit/ps4_offsets.js
 ../../../src/slopkit/rpc_worker.js
 ../../../src/slopkit/chain_lapse.js
+../../../cache.html
+../../../includes/css/cache.css
+../../../includes/css/omarkoxe-vvip.css
+../../../includes/assets/omarkoxe-crest.png
+../../../includes/assets/omar-background.jpg
 NETWORK:
 *

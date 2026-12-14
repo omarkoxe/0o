@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# v4
+# v5
 # Generated on 2026-12-09
 
 CACHE:
@@ -131,5 +131,10 @@ CACHE:
 ../../../src/kpatches/800.bin
 ../../../src/kpatches//850.bin
 
+../../../cache.html
+../../../includes/css/cache.css
+../../../includes/css/omarkoxe-vvip.css
+../../../includes/assets/omarkoxe-crest.png
+../../../includes/assets/omar-background.jpg
 NETWORK:
 *
