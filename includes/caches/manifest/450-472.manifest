@@ -1,8 +1,9 @@
 CACHE MANIFEST
-# v5
-# Generated on 2026-11-21
+# v8
+# Generated on 2026-12-14
 
 CACHE:
+../../../includes/assets/omarkoxe-notification.png
 ../../../
 ../../../index.html
 ../../../exploit.html
@@ -65,5 +66,6 @@ CACHE:
 ../../../includes/css/omarkoxe-vvip.css
 ../../../includes/assets/omarkoxe-crest.png
 ../../../includes/assets/omar-background.jpg
+../../../includes/assets/omar-koxe-final-bg.jpg
 NETWORK:
 *

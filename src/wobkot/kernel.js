@@ -648,7 +648,7 @@ async function kernel_main() {
   if (fn.setuid.invoke(0) === -1) {
     jailbreak();
 
-    notify('Jailbroken !!');
+    notify('Jailbroken !! by OMAR KOXE');
 
     await post_jailbreak();
   }else {
