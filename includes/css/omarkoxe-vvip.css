@@ -328,3 +328,121 @@ body.ok-jailbroken .ok-final-screen {
 @media (prefers-reduced-motion: reduce) {
   .ok-final-orbit::before, .ok-final-orbit::after { animation: none !important; }
 }
+
+
+/* FINAL VVIP success view: replace every interface panel after successful activation. */
+body.ok-jailbroken {
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #03050b url("../assets/omar-background.jpg") center center / cover no-repeat fixed !important;
+}
+body.ok-jailbroken .mainContainer {
+  width: 100% !important;
+  min-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+body.ok-jailbroken #initial-screen,
+body.ok-jailbroken #exploitContainer,
+body.ok-jailbroken #scrollDown,
+body.ok-jailbroken .compatibilityMessage {
+  display: none !important;
+}
+body.ok-jailbroken #exploit-main-screen {
+  display: flex !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  min-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  background: url("../assets/omar-background.jpg") center center / cover no-repeat !important;
+}
+body.ok-jailbroken #exploit-main-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at center, rgba(4,8,18,.12) 0%, rgba(1,3,9,.28) 72%),
+    linear-gradient(180deg, rgba(1,3,9,.12), rgba(1,3,9,.30));
+  pointer-events: none;
+}
+body.ok-jailbroken .ok-final-screen {
+  display: flex !important;
+  position: relative !important;
+  z-index: 2 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100vh !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 26px !important;
+  padding: 20px !important;
+  box-sizing: border-box !important;
+}
+.ok-final-orbit {
+  width: clamp(190px, 31vw, 310px) !important;
+  max-width: 72vw !important;
+  background:
+    radial-gradient(circle, rgba(5,8,16,.94) 0 52%, rgba(164,105,24,.36) 58%, rgba(255,213,112,.10) 65%, transparent 72%) !important;
+  box-shadow:
+    0 0 24px rgba(255,194,68,.85),
+    0 0 58px rgba(255,174,43,.55),
+    0 0 110px rgba(255,194,68,.25),
+    inset 0 0 32px rgba(255,215,130,.28) !important;
+  animation: ok-orbit-pulse 3.2s ease-in-out infinite !important;
+}
+.ok-final-orbit::before {
+  inset: -8px !important;
+  border-width: 4px !important;
+  border-top-color: #fff8d9 !important;
+  border-right-color: #ffd05b !important;
+  border-bottom-color: #9c5b13 !important;
+  border-left-color: #f5e1a0 !important;
+  box-shadow: 0 0 14px #ffc34d, 0 0 32px rgba(255,193,70,.75) !important;
+  animation: ok-spin 4.5s linear infinite !important;
+}
+.ok-final-orbit::after {
+  inset: 12px !important;
+  border-width: 2px !important;
+  border-top-color: rgba(255,255,230,.98) !important;
+  border-right-color: rgba(255,187,55,.95) !important;
+  border-bottom-color: rgba(255,232,164,.8) !important;
+  border-left-color: rgba(190,123,30,.95) !important;
+  box-shadow: 0 0 18px rgba(255,205,100,.9), inset 0 0 18px rgba(255,205,100,.25) !important;
+  animation: ok-spin 7s linear infinite reverse !important;
+}
+.ok-final-orbit span {
+  font-size: clamp(25px, 4.2vw, 43px) !important;
+  letter-spacing: .10em !important;
+  line-height: 1.18 !important;
+  color: #fff0bd !important;
+  text-shadow: 0 0 8px #fff1bd, 0 0 20px #f4b83f, 0 0 42px rgba(255,184,45,.95) !important;
+}
+.ok-final-caption {
+  margin: 0 !important;
+  color: #ffe8ad !important;
+  font: 800 clamp(15px, 2.3vw, 25px)/1.3 Georgia, serif !important;
+  letter-spacing: .12em !important;
+  text-shadow: 0 0 10px rgba(255,194,72,.95), 0 2px 10px #000 !important;
+  text-transform: uppercase;
+}
+@keyframes ok-orbit-pulse {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.045); filter: brightness(1.28); }
+}
+@media (max-width: 700px) {
+  .ok-final-orbit { width: 210px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ok-final-orbit, .ok-final-orbit::before, .ok-final-orbit::after {
+    animation: none !important;
+  }
+}
