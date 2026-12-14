@@ -103,20 +103,8 @@ function updateJbStats(attempt, isSuccess, revert) {
 
 // Called by exploit implementations after a successful jailbreak.
 function jailbreakSuccess(statusMessage) {
-    // OMAR KOXE GOLD VVIP success toast (separate from the PS4 system notification).
-    try {
-        var oldToast = document.getElementById('omar-koxe-jb-toast');
-        if (oldToast && oldToast.parentNode) oldToast.parentNode.removeChild(oldToast);
-        var toast = document.createElement('div');
-        toast.id = 'omar-koxe-jb-toast';
-        toast.setAttribute('role', 'status');
-        toast.innerHTML = '<span class="ok-jb-toast-title">Jailbroken !!</span><span class="ok-jb-toast-by">by OMAR KOXE</span>';
-        document.body.appendChild(toast);
-        window.setTimeout(function () {
-            if (toast && toast.parentNode) toast.parentNode.removeChild(toast);
-        }, 5200);
-    } catch (e) { /* Keep the jailbreak success flow unaffected if the visual toast cannot render. */ }
-
+    if (document && document.body) document.body.classList.add('ok-jailbroken');
+    try { sessionStorage.setItem('okJailbrokenView', '1'); } catch (e) {}
     var isBinLoader = storage.session.getBoolean('binloader', false);
     if (storage.session.getBoolean('jailbreakNow', true)) {
         storage.session.remove('jailbreakNow');

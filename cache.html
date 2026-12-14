@@ -15,17 +15,13 @@
 <body class="bg-gray-900 text-white">
     <main class="mainContainer">
         <section class="cache-screen">
-            <div class="cache-orb" id="cacheOrb" aria-label="Cache progress">
-                <div class="cache-orb-core">
-                    <div class="cache-brand">OMAR</div>
-                    <div class="cache-brand-main">KOXE</div>
-                    <div class="cache-percent" id="cachePercent">0%</div>
-                </div>
+            <div class="cache-title">Caching WebKitty</div>
+            <div class="ok-cache-orbit" id="cacheOrbit" aria-label="Caching progress">
+                <span>OMAR<br>KOXE</span>
             </div>
-            <div class="cache-title">OMAR_KOXE</div>
-            <div class="cache-subtitle" id="cacheStatus">Preparing your VVIP cache...</div>
+            <div class="cache-subtitle" id="cacheStatus">Preparing...</div>
         </section>
-        <div class="absolute bottom-10 text-center w-full">OMAR_KOXE  •  FIRMWARE-BASED CACHING SYSTEM</div>
+        <div class="absolute bottom-10 text-center w-full">Firmware-Based Caching System</div>
         <div id="fwElement" style="bottom: 1rem;" class="absolute text-center w-full"></div>
     </main>
 
@@ -39,8 +35,7 @@
         var targetPage = getCachePage(fwVersion);
 
         var statusEl = document.getElementById('cacheStatus');
-        var fillEl = document.getElementById('cacheOrb');
-        var percentEl = document.getElementById('cachePercent');
+        var orbitEl = document.getElementById('cacheOrbit');
         var frame = document.getElementById('cacheFrame');
 
         // display firmware
@@ -58,8 +53,7 @@
 
             } else if (data.type === 'CACHE_PROGRESS') {
                 if (data.percent >= 0) {
-                    fillEl.style.setProperty('--progress', data.percent + '%');
-                    percentEl.textContent = data.percent + '%';
+                    orbitEl.style.setProperty('--cache-progress', data.percent + '%');
                     statusEl.textContent = 'Caching the update... ' + data.percent + '%';
                 } else if (data.loaded && data.total) {
                     statusEl.textContent = 'Caching the update... (' + data.loaded + ' of ' + data.total + ')';
@@ -68,24 +62,21 @@
                 }
 
             } else if (data.type === 'CACHE_COMPLETE') {
-                fillEl.style.setProperty('--progress', '100%');
-                percentEl.textContent = '100%';
+                orbitEl.style.setProperty('--cache-progress', '100%');
                 statusEl.textContent = 'Cache complete! Redirecting...';
                 setTimeout(function () {
                     window.location.replace(mainPage);
                 }, 1000);
 
             } else if (data.type === 'CACHE_UPDATED') {
-                fillEl.style.setProperty('--progress', '100%');
-                percentEl.textContent = '100%';
+                orbitEl.style.setProperty('--cache-progress', '100%');
                 statusEl.textContent = 'Updated to latest version! Redirecting...';
                 setTimeout(function () {
                     window.location.replace(mainPage);
                 }, 1000);
 
             } else if (data.type === 'CACHE_UP_TO_DATE') {
-                fillEl.style.setProperty('--progress', '100%');
-                percentEl.textContent = '100%';
+                orbitEl.style.setProperty('--cache-progress', '100%');
                 statusEl.textContent = 'Already up to date! Redirecting...';
                 setTimeout(function () {
                     window.location.replace(mainPage);

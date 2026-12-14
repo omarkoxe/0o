@@ -241,297 +241,90 @@ input[type="radio"] { accent-color: #e9b94e !important; }
   #ps-logo-container::before { animation: none !important; }
 }
 
-
-/* ===== OMAR_KOXE VVIP refinement pass ===== */
-
-/* Give the brand crest a clean, prominent circular stage with Kurdish flag medallion. */
-#pslogo {
-  display: block !important;
-  position: relative !important;
-  background: transparent !important;
-  border: 0 !important;
-  outline: 0 !important;
+/* Branded final screen: shown only after jailbreakSuccess(). */
+#exploit-main-screen { position: relative; min-height: 100vh; overflow: hidden; }
+.ok-final-screen { display: none; }
+body.ok-jailbroken #exploit-main-screen {
+  display: flex !important;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  background: #050914 url("../assets/omar-background.jpg") center center / cover no-repeat !important;
 }
-#ps-logo-container {
-  width: clamp(205px, 29vw, 285px) !important;
-  height: clamp(205px, 29vw, 285px) !important;
-  background-image: url("../assets/omarkoxe-crest.png") !important;
-  background-position: center !important;
-  background-repeat: no-repeat !important;
-  background-size: contain !important;
-  border-radius: 50% !important;
-  filter: drop-shadow(0 0 16px rgba(255, 197, 83, .4));
-}
-#ps-logo-container::after {
-  content: "OMAR_KOXE";
+body.ok-jailbroken #exploit-main-screen::before {
+  content: "";
   position: absolute;
-  left: 50%;
-  bottom: -31px;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  color: #ffe5a2;
-  font-size: clamp(15px, 2.2vw, 21px);
-  font-weight: 800;
-  letter-spacing: .22em;
-  text-shadow: 0 0 8px rgba(255, 191, 65, .8), 0 2px 4px #000;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(2,5,14,.24), rgba(2,5,14,.42));
+  pointer-events: none;
 }
-#click-to-start-text {
-  margin-top: 2.2rem !important;
-  font-size: 1.05rem !important;
-  letter-spacing: .08em;
-}
-#choosejb-initial {
-  width: min(94vw, 660px) !important;
-  margin-top: 1.1rem !important;
-  padding: 20px !important;
-  border: 1px solid rgba(248, 211, 132, .62) !important;
-  border-radius: 22px !important;
-  background: linear-gradient(135deg, rgba(5, 13, 29, .94), rgba(20, 28, 45, .92)) !important;
-  box-shadow: 0 16px 40px rgba(0,0,0,.45), 0 0 26px rgba(237, 177, 70, .18), inset 0 1px rgba(255,255,255,.12) !important;
-}
-#choosejb-initial h3 {
-  font-size: clamp(17px, 2vw, 22px) !important;
-  letter-spacing: .04em;
-  color: #ffe4a0 !important;
-  margin-bottom: 17px !important;
-}
-#choosejb-initial label {
-  min-width: 145px !important;
-  justify-content: center !important;
-  padding: 14px 18px !important;
-  border-radius: 15px !important;
-  border: 1px solid rgba(248, 211, 132, .46) !important;
-  background: linear-gradient(145deg, rgba(45, 49, 62, .98), rgba(9, 16, 31, .98)) !important;
-  box-shadow: 0 7px 18px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.1);
-}
-#choosejb-initial label:hover {
-  border-color: #ffe5a2 !important;
-  box-shadow: 0 0 18px rgba(255, 197, 83, .35);
-}
-
-/* Third screen: payload browser becomes a refined VVIP control deck. */
-#payloadsSection {
-  position: relative !important;
-  overflow: hidden !important;
-  border: 1px solid rgba(248, 211, 132, .62) !important;
-  border-radius: 20px !important;
-  background: linear-gradient(145deg, rgba(5, 13, 29, .95), rgba(17, 29, 49, .93)) !important;
-  box-shadow: 0 14px 38px rgba(0,0,0,.4), 0 0 25px rgba(231, 174, 68, .14), inset 0 1px rgba(255,255,255,.1);
-}
-#payloadsSection::before {
-  content: "OMAR_KOXE  •  VVIP CONTROL CENTER";
-  display: block;
-  padding: 8px 12px 11px;
-  margin: -4px 0 7px;
-  border-bottom: 1px solid rgba(248, 211, 132, .32);
-  color: #ffe3a0;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .2em;
-  text-align: center;
-  text-shadow: 0 0 10px rgba(255, 193, 74, .45);
-}
-#payloads-section-title {
-  color: #ffe5a2 !important;
-  font-size: 1.25rem !important;
-  letter-spacing: .08em;
-}
-#payloadsSection .tabs {
-  padding: 10px !important;
-  border: 1px solid rgba(248, 211, 132, .3) !important;
-  border-radius: 14px !important;
-  background: rgba(3, 9, 22, .88) !important;
-}
-#payloadsSection .tabs button {
-  min-height: 42px;
-  border-radius: 10px !important;
-  color: #f5e6c8 !important;
-  border-color: transparent !important;
-  transition: all .2s ease;
-}
-#payloadsSection .tabs button:hover,
-#payloadsSection .tabs button:focus {
-  color: #fff0c4 !important;
-  background: linear-gradient(135deg, rgba(145, 91, 27, .45), rgba(27, 43, 66, .9)) !important;
-  border-color: rgba(255, 220, 145, .55) !important;
-  box-shadow: 0 0 14px rgba(255, 191, 65, .18);
-}
-#default-tab-content {
-  background: transparent !important;
-  border-radius: 14px;
-}
-#default-tab-content > div {
-  background: rgba(3, 9, 22, .76) !important;
-  border: 1px solid rgba(248, 211, 132, .22) !important;
-  border-radius: 14px !important;
-  padding: 14px !important;
-}
-#payloadsSection .payload {
+body.ok-jailbroken #exploitContainer { display: none !important; }
+body.ok-jailbroken .ok-final-screen {
   position: relative;
-  margin: 10px 0 14px !important;
-  padding: 15px 16px !important;
-  border: 1px solid rgba(248, 211, 132, .32) !important;
-  border-radius: 14px !important;
-  background: linear-gradient(135deg, rgba(29, 43, 62, .96), rgba(7, 15, 30, .96)) !important;
-  box-shadow: 0 7px 18px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.07);
-  color: #f8f2e5 !important;
+  z-index: 2;
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  text-align: center;
+  background: radial-gradient(circle, rgba(5,10,20,.12), transparent 55%);
 }
-#payloadsSection .payload:hover {
-  border-color: rgba(255, 222, 151, .78) !important;
-  box-shadow: 0 0 18px rgba(255, 190, 66, .18);
+.ok-final-orbit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(170px, 25vw, 245px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(5,10,20,.94) 52%, rgba(139,91,25,.28) 62%, transparent 70%);
+  box-shadow: 0 0 32px rgba(255,193,72,.42), inset 0 0 24px rgba(255,207,104,.2);
 }
-#payloadsSection .payload h3,
-#payloadsSection .payload h4,
-#payloadsSection .payload strong {
-  color: #ffe3a0 !important;
+.ok-final-orbit::before, .ok-final-orbit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: #fff0b0;
+  border-right-color: #e3ad45;
+  border-bottom-color: #a96819;
+  border-left-color: #f5d783;
+  box-shadow: 0 0 16px rgba(255,198,80,.72);
+  animation: ok-spin 6s linear infinite;
 }
-#payloadsSection .payload p,
-#payloadsSection .payload span,
-#payloadsSection .payload small {
-  color: #e5e9f1;
+.ok-final-orbit::after {
+  inset: 13px;
+  border-width: 1px;
+  border-top-color: #fff4d0;
+  border-right-color: rgba(80,190,255,.9);
+  border-bottom-color: #d9a13b;
+  border-left-color: rgba(77,190,125,.9);
+  animation-direction: reverse;
+  animation-duration: 9s;
 }
-#payloadsSection button,
-#payloadsSection select,
-#payloadsSection input {
-  border-radius: 9px !important;
+.ok-final-orbit span {
+  z-index: 1;
+  color: #ffe7a5;
+  font: 800 clamp(22px, 4vw, 34px)/1.1 Georgia, serif;
+  letter-spacing: .12em;
+  text-shadow: 0 0 12px #d99a2b, 0 0 28px rgba(255,205,98,.8);
 }
-#payloadsSection input[type="text"],
-#payloadsSection input[type="file"],
-#payloadsSection select {
-  background-color: rgba(2, 8, 20, .92) !important;
-  border: 1px solid rgba(248, 211, 132, .4) !important;
-  color: #fff4d8 !important;
+.ok-final-caption {
+  color: #ffe5a3;
+  font: 800 clamp(18px, 3vw, 27px) Georgia, serif;
+  letter-spacing: .2em;
+  text-shadow: 0 0 14px rgba(255,194,72,.9), 0 2px 8px #000;
 }
-#payloadsSection .secondHostBtn,
-#payloadsSection #sendCustomPayloadBtn {
-  background: linear-gradient(100deg, #8c5518, #e0ad45 48%, #805018) !important;
-  color: #160e05 !important;
-  border: 1px solid rgba(255, 224, 151, .7) !important;
+.ok-final-caption small {
+  display: block;
+  margin-top: 9px;
+  font: 700 11px Arial, sans-serif;
+  letter-spacing: .35em;
+  color: #f5d38a;
 }
-
-/* Fourth screen: console remains legible above the themed backdrop. */
-#exploit-status-panel {
-  min-width: 0 !important;
-  overflow: hidden !important;
+@media (prefers-reduced-motion: reduce) {
+  .ok-final-orbit::before, .ok-final-orbit::after { animation: none !important; }
 }
-#DebugConsole {
-  min-height: 180px !important;
-  max-height: 42vh !important;
-  overflow: auto !important;
-  background-color: rgba(1, 5, 13, .94) !important;
-  background-image: linear-gradient(rgba(1, 5, 13, .86), rgba(1, 5, 13, .86)), url("../assets/omarkoxe-crest.png") !important;
-  background-position: center !important;
-  background-repeat: no-repeat !important;
-  background-size: auto, 155px auto !important;
-  border: 1px solid rgba(248, 211, 132, .42) !important;
-}
-#console {
-  color: #f1f5fc !important;
-  line-height: 1.45 !important;
-  overflow-wrap: anywhere;
-}
-#successRate {
-  color: #ffe5a2 !important;
-}
-#exploitActions {
-  margin-top: 8px !important;
-}
-#exploitRun {
-  width: 100% !important;
-  min-height: 48px !important;
-  border-radius: 12px !important;
-  letter-spacing: .04em;
-}
-
-/* Cache page: clearer hierarchy and progress status; underlying iframe cache process is untouched. */
-.cache-screen {
-  justify-content: center !important;
-  min-height: 100vh !important;
-  padding: 20px !important;
-  gap: 18px !important;
-}
-.cache-screen::before {
-  width: clamp(170px, 26vw, 245px) !important;
-  height: clamp(170px, 26vw, 245px) !important;
-  margin-bottom: 4px;
-  background-size: contain !important;
-  filter: drop-shadow(0 0 20px rgba(255, 190, 65, .5));
-}
-.cache-title {
-  font-size: clamp(22px, 3vw, 31px) !important;
-  font-weight: 800 !important;
-  letter-spacing: .12em !important;
-}
-.cache-subtitle {
-  min-height: 2em !important;
-  font-size: clamp(13px, 1.6vw, 17px) !important;
-  color: #fff1cf !important;
-}
-.progress-bar-wrap {
-  width: min(78vw, 470px) !important;
-  height: 14px !important;
-  border-radius: 999px !important;
-  overflow: hidden !important;
-}
-.progress-bar-fill {
-  min-width: 0;
-  border-radius: 999px !important;
-}
-#fwElement, .absolute.bottom-10 {
-  color: #f8e7c1 !important;
-  letter-spacing: .04em;
-}
-@media (max-width: 760px) {
-  #payloadsSection { padding: 13px !important; }
-  #payloadsSection .tabs button { padding: 10px 6px !important; font-size: 12px !important; }
-  #payloadsSection .payload { padding: 12px !important; }
-  #DebugConsole { max-height: 34vh !important; }
-}
-
-/* ===== OMAR_KOXE GOLD VVIP FINAL VISUAL EDITION ===== */
-:root { --ok-gold:#f8d77e; --ok-gold2:#b77b25; --ok-glow:rgba(255,202,91,.82); }
-@keyframes ok-ring-spin { to { transform:rotate(360deg); } }
-@keyframes ok-ring-pulse { 0%,100% { filter:drop-shadow(0 0 9px rgba(255,195,62,.45)); } 50% { filter:drop-shadow(0 0 28px rgba(255,220,120,.95)); } }
-@keyframes ok-light-sweep { 0% { transform:rotate(0deg); } 100% { transform:rotate(360deg); } }
-@keyframes ok-core-breathe { 0%,100% { transform:scale(.97); opacity:.92; } 50% { transform:scale(1.04); opacity:1; } }
-
-/* Circular cache loader */
-.cache-screen { position:relative; isolation:isolate; gap:clamp(12px,2.4vh,24px)!important; padding:22px!important; }
-.cache-screen::after { content:""; position:absolute; z-index:-1; inset:0; background:radial-gradient(ellipse at center,rgba(22,15,5,.25),rgba(0,0,0,.78)); }
-.cache-orb { --progress:0%; position:relative; width:clamp(205px,34vw,300px); aspect-ratio:1; display:grid; place-items:center; border-radius:50%; isolation:isolate; background:conic-gradient(from -90deg,#fff3bf 0%,#e5ad3c 14%,#fff0ad 25%,#9b5b12 38%,#ffe9a0 52%,#b87920 68%,#fff0b5 82%,#e5ad3c 100%); animation:ok-ring-pulse 2.6s ease-in-out infinite; box-shadow:0 0 22px rgba(255,196,75,.55),0 0 65px rgba(255,174,39,.2),inset 0 0 18px rgba(255,255,255,.5); }
-.cache-orb::before { content:""; position:absolute; inset:9px; border-radius:50%; background:conic-gradient(#fff4c9 var(--progress),rgba(255,255,255,.12) 0); -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 8px),#000 calc(100% - 7px)); mask:radial-gradient(farthest-side,transparent calc(100% - 8px),#000 calc(100% - 7px)); filter:drop-shadow(0 0 8px #ffd46e); }
-.cache-orb::after { content:""; position:absolute; inset:-7px; border:2px solid rgba(255,225,151,.55); border-left-color:transparent; border-right-color:rgba(255,244,197,.95); border-radius:50%; animation:ok-ring-spin 5s linear infinite; box-shadow:0 0 15px rgba(255,205,99,.32); }
-.cache-orb-core { width:78%; height:78%; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:radial-gradient(circle at 35% 25%,rgba(104,69,20,.96),rgba(13,12,12,.98) 67%); border:1px solid rgba(255,224,153,.8); box-shadow:inset 0 0 26px rgba(255,189,65,.23),0 0 24px rgba(0,0,0,.8); animation:ok-core-breathe 3.5s ease-in-out infinite; }
-.cache-brand { color:#f9dfa0; font-size:clamp(16px,3vw,24px); font-weight:900; letter-spacing:.38em; text-shadow:0 0 12px #d99b32; margin-left:.38em; }
-.cache-brand-main { color:#fff0bd; font-family:Georgia,serif; font-size:clamp(30px,6vw,49px); line-height:1; font-weight:900; letter-spacing:.12em; text-shadow:0 2px 0 #74440d,0 0 18px rgba(255,199,83,.85); }
-.cache-percent { margin-top:12px; color:#fff4d4; font-size:clamp(16px,2.5vw,22px); font-weight:800; text-shadow:0 0 10px #e9ad43; font-variant-numeric:tabular-nums; }
-.cache-title { color:#ffe8ae!important; font-weight:900!important; letter-spacing:.25em!important; text-shadow:0 0 16px rgba(255,191,66,.75),0 2px 5px #000; }
-.cache-title::after { content:"GOLD • VVIP EDITION"; display:block; margin-top:7px; color:#d6a64c; font-size:10px; letter-spacing:.34em; }
-.cache-subtitle { color:#fff0c9!important; text-shadow:0 2px 6px #000; font-weight:600; }
-.cache-screen::before { display:none!important; }
-.progress-bar-wrap,.progress-bar-fill { display:none!important; }
-#fwElement,.absolute.bottom-10 { color:#f5d995!important; text-shadow:0 2px 7px #000; }
-
-/* Final exploit page: supplied OMAR_KOXE artwork as full-screen background. */
-#exploit-main-screen { position:relative!important; isolation:isolate; min-height:100vh; background:#080b12 url("../assets/omar-koxe-final-bg.jpg") center center / cover no-repeat!important; }
-#exploit-main-screen::before { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(180deg,rgba(3,5,10,.28),rgba(3,5,10,.56)); pointer-events:none; }
-#exploit-main-screen #exploitContainer { position:relative; z-index:1; }
-/* Keep the exploit controls usable while removing console/status writing from view. */
-#exploit-status-panel > div:first-child, #DebugConsole { display:none!important; }
-#exploit-status-panel { justify-content:center!important; background:transparent!important; border:0!important; box-shadow:none!important; padding:18px!important; }
-#henSelection { position:relative!important; z-index:5; display:flex!important; flex-wrap:wrap; justify-content:center!important; gap:12px!important; margin-top:clamp(235px,36vh,340px)!important; }
-#henSelection label { min-width:120px!important; justify-content:center!important; color:#fff0c4!important; background:linear-gradient(145deg,rgba(71,46,13,.94),rgba(9,11,17,.96))!important; border:1px solid rgba(255,218,133,.85)!important; border-radius:14px!important; box-shadow:0 0 18px rgba(255,190,62,.28),inset 0 1px rgba(255,255,255,.18)!important; }
-#henSelection label span { color:#fff0c4!important; font-weight:800; text-shadow:0 0 8px rgba(255,191,65,.6); }
-#henSelection input { accent-color:#e9b64d!important; }
-/* Animated central OMAR_KOXE light medallion. */
-#exploit-main-screen::after { content:"OMAR_KOXE"; position:absolute; z-index:2; left:50%; top:43%; transform:translate(-50%,-50%); width:clamp(175px,25vw,245px); aspect-ratio:1; display:flex; align-items:center; justify-content:center; box-sizing:border-box; border-radius:50%; border:7px double #f5d17a; color:#fff0bf; font-family:Georgia,serif; font-size:clamp(21px,3.3vw,31px); font-weight:900; letter-spacing:.07em; text-shadow:0 2px 0 #71440d,0 0 13px #ffd56c,0 0 25px #c78322; background:radial-gradient(circle,rgba(24,17,8,.9) 0 48%,rgba(86,55,15,.78) 67%,rgba(8,9,12,.65) 100%); box-shadow:0 0 0 5px rgba(255,220,143,.22),0 0 22px 8px rgba(255,190,64,.62),inset 0 0 25px rgba(255,202,91,.45); animation:ok-ring-pulse 2.5s ease-in-out infinite; pointer-events:none; }
-@media(max-width:700px) { #exploit-main-screen { background-position:center!important; } #exploit-main-screen::after { top:39%; width:clamp(155px,45vw,210px); } #henSelection { margin-top:clamp(205px,34vh,285px)!important; } }
-@media(prefers-reduced-motion:reduce) { .cache-orb,.cache-orb::after,.cache-orb-core,#exploit-main-screen::after { animation:none!important; } }
-
-
-/* OMAR KOXE GOLD jailbreak success toast */
-#omar-koxe-jb-toast { position:fixed; z-index:99999; top:clamp(18px,5vh,48px); left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; min-width:250px; max-width:88vw; padding:15px 26px; box-sizing:border-box; border:2px solid #f5d17a; border-radius:16px; color:#fff1c7; background:linear-gradient(145deg,rgba(67,43,10,.97),rgba(10,11,15,.98)); box-shadow:0 0 0 3px rgba(255,214,125,.15),0 0 22px rgba(255,190,64,.72),inset 0 1px rgba(255,255,255,.24); text-align:center; animation:ok-jb-toast-in .45s ease-out both,ok-ring-pulse 2.4s ease-in-out infinite; pointer-events:none; }
-.ok-jb-toast-title { color:#fff0bd; font-family:Georgia,serif; font-size:clamp(20px,3vw,27px); font-weight:900; letter-spacing:.04em; text-shadow:0 1px 0 #70440d,0 0 13px rgba(255,204,91,.9); }
-.ok-jb-toast-by { color:#f4cf78; font-size:clamp(13px,2vw,17px); font-weight:900; letter-spacing:.22em; text-shadow:0 0 9px rgba(255,191,65,.8); }
-@keyframes ok-jb-toast-in { from { opacity:0; transform:translate(-50%,-18px) scale(.94); } to { opacity:1; transform:translate(-50%,0) scale(1); } }
-@media(prefers-reduced-motion:reduce) { #omar-koxe-jb-toast { animation:none!important; } }

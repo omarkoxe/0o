@@ -608,43 +608,18 @@ async function exploit() {
 function notify(msg) {
   const request = NotificationRequest.new();
 
-  // PS4 ShellUI notification: keep the native corner toast and supply
-  // a custom icon URI for the OMAR KOXE gold badge.
-  request.type = 0;
-  request.reqId = 0;
-  request.priority = 0;
-  request.msg_id = 0;
-  request.target_id = -1;
-  request.user_id = 0;
-  request.unk1 = 0;
-  request.unk2 = 0;
-  request.app_id = 0;
-  request.error_num = 0;
-  request.unk3 = 0;
-  request.use_icon_image_uri = 1;
-
-  const messageBytes = new TextEncoder().encode(String(msg));
-  const iconUrl = new URL('includes/assets/omarkoxe-notification.png', window.location.href).href;
-  const iconBytes = new TextEncoder().encode(iconUrl);
-
-  // Clear both fixed-size buffers first so each string is NUL-terminated.
-  request.message.fill(0);
-  request.icon_uri.fill(0);
-  request.message.set(messageBytes.subarray(0, request.message.length - 1));
-  request.icon_uri.set(iconBytes.subarray(0, request.icon_uri.length - 1));
+  const u8 = new TextEncoder().encode(msg);
+  request.message.set(u8);
 
   const fd = fn.open.invoke('/dev/notification0', 1, 0);
   if (fd < 0) {
-    mem.free(request.addr);
     throw new SyscallError('Unable to open /dev/notification0 !!');
   }
 
-  try {
-    fn.write.invoke(fd, request.addr, NotificationRequest.sizeof);
-  } finally {
-    fn.close.invoke(fd);
-    mem.free(request.addr);
-  }
+  fn.write.invoke(fd, request.addr, NotificationRequest.sizeof);
+  fn.close.invoke(fd);
+
+  mem.free(request.addr);
 }
 
 async function kernel_main() {
@@ -721,7 +696,7 @@ const NotificationRequest = new Struct('NotificationRequest', [
   { type: 'Int32', name: 'unk3' },
   { type: 'Uint8', name: 'use_icon_image_uri' },
   { type: 'Uint8', name: 'message', count: 1024 },
-  { type: 'Uint8', name: 'icon_uri', count: 2048 },
-  { type: 'Uint8', name: 'padding', count: 3 },
+  { type: 'Uint8', name: 'icon_uri', count: 1024 },
+  { type: 'Uint8', name: 'unk', count: 1024 },
 ]);
 //#endregion

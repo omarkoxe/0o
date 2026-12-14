@@ -1,9 +1,12 @@
 CACHE MANIFEST
-# v8
-# Generated on 2026-12-14
+#-omarkoxe-vvip-2
+# Generated on 2026-12-13
 
 CACHE:
-../../../includes/assets/omarkoxe-notification.png
+../../../includes/css/omarkoxe-vvip.css
+../../../includes/css/cache.css
+../../../includes/assets/omar-background.jpg
+../../../includes/assets/omarkoxe-crest.png
 ../../../
 ../../../index.html
 ../../../exploit.html
@@ -95,11 +98,5 @@ CACHE:
 ../../../src/cssfontface-afterglow-6xx/main.js
 ../../../src/cssfontface-afterglow-6xx/misc.js
 
-../../../cache.html
-../../../includes/css/cache.css
-../../../includes/css/omarkoxe-vvip.css
-../../../includes/assets/omarkoxe-crest.png
-../../../includes/assets/omar-background.jpg
-../../../includes/assets/omar-koxe-final-bg.jpg
 NETWORK:
 *

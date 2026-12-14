@@ -178,6 +178,10 @@
 
         <!-- Exploit section -->
         <section id="exploit-main-screen" class="flex w-full bg-gray-900 text-white transition-opacity duration-700">
+            <div class="ok-final-screen" aria-label="OMAR KOXE VVIP screen">
+                <div class="ok-final-orbit"><span>OMAR<br>KOXE</span></div>
+                <div class="ok-final-caption">OMAR KOXE <small>VVIP GOLD EDITION</small></div>
+            </div>
             <div id="exploitContainer" class="grid md:grid-cols-2">
                 <!-- Exploit console panel -->
                 <div id="exploit-status-panel" class="bg-gray-800 p-6 rounded-lg flex flex-col h-full w-full">
@@ -877,6 +881,12 @@
     <script src="./includes/js/payloadsHandler.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
+            try {
+                if (sessionStorage.getItem('okJailbrokenView') === '1') {
+                    document.body.classList.add('ok-jailbroken');
+                    sessionStorage.removeItem('okJailbrokenView');
+                }
+            } catch (e) {}
             if (window.abortLoading) return;
             if (typeof loadSettings === 'function') {
                 loadSettings();
