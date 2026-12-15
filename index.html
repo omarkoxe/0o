@@ -184,23 +184,6 @@
                     title="OMAR KOXE — Start">
                     <span>OMAR<br>KOXE</span>
                 </button>
-            </div>
-            <div id="exploitContainer" class="grid md:grid-cols-2">
-                <!-- Exploit console panel -->
-                <div id="exploit-status-panel" class="bg-gray-800 p-6 rounded-lg flex flex-col h-full w-full">
-                    <div class="flex justify-between w-auto" style="align-items: baseline;">
-                        <h2 class="text-xl font-semibold mb-4">Exploit status</h2>
-                        <button id="successRate" style="white-space: nowrap;"
-                            class="text-base font-semibold duration-300 transform hover:scale-102 hover:border-bottom cursor-pointer"
-                            onclick="clearStats()">
-                            Success rate
-                        </button>
-                    </div>
-                    <div id="DebugConsole"
-                        class="flex-grow min-h-0 min-h-[150px] bg-black/50 p-4 rounded-lg overflow-y-auto mb-4 text-xs font-mono"
-                        dir="ltr">
-                        <pre id='console'><center>--</center></pre>
-                    </div>
                     <!-- HEN Selector -->
                     <div id="henSelection" class="flex items-center justify-center">
                         <label
@@ -222,6 +205,23 @@
                                 onchange="saveJbFlavor(this.name, this.value)">
                             <span class="text-base font-semibold text-white/90 select-none">nexHEN</span>
                         </label>
+                    </div>
+            </div>
+            <div id="exploitContainer" class="grid md:grid-cols-2">
+                <!-- Exploit console panel -->
+                <div id="exploit-status-panel" class="bg-gray-800 p-6 rounded-lg flex flex-col h-full w-full">
+                    <div class="flex justify-between w-auto" style="align-items: baseline;">
+                        <h2 class="text-xl font-semibold mb-4">Exploit status</h2>
+                        <button id="successRate" style="white-space: nowrap;"
+                            class="text-base font-semibold duration-300 transform hover:scale-102 hover:border-bottom cursor-pointer"
+                            onclick="clearStats()">
+                            Success rate
+                        </button>
+                    </div>
+                    <div id="DebugConsole"
+                        class="flex-grow min-h-0 min-h-[150px] bg-black/50 p-4 rounded-lg overflow-y-auto mb-4 text-xs font-mono"
+                        dir="ltr">
+                        <pre id='console'><center>--</center></pre>
                     </div>
                     <div id="exploitActions">
                         <button id="exploitRun"
