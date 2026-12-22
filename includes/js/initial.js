@@ -1,7 +1,7 @@
 var autoJbInterval;
 var lastScrollY = 0;
 var lastSection = "initial";           // For custom snap scroll on the PS4
-var projectName = "WebKitty";
+var projectName = "OMARKOXE";
 var hideUnsupportedPayloads = false;
 var defaultAutoJbTimer = 5;
 var reloadAfterJb = true;
