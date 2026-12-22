@@ -51,10 +51,12 @@
         var isThisPS4 = navigator.userAgent.indexOf("PlayStation 4") !== -1;
         var isLocalServer = /^(127\.|192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.)/.test(window.location.hostname);
         var isCurrentHTTPS = window.location.protocol === 'https:';
-        if (isThisPS4 && goToHttps && !isLocalServer && isCurrentHTTPS) {
+        // Avoid showing the confirmation again after redirecting to the official OMARKOXE site.
+        var alreadyRedirectedToOmarkoxe = window.location.search.indexOf("omarkoxe_redirect=1") !== -1;
+        if (isThisPS4 && goToHttps && !isLocalServer && isCurrentHTTPS && !alreadyRedirectedToOmarkoxe) {
             if (confirm("You are currently using HTTPS, which prevents loading payloads through a local bin/elf loader servers, switch to http instead? (recommended)")) {
                 window.abortLoading = true;
-                window.location.href = "http://webkitty.arabpixel.net";
+                window.location.href = "https://omarkoxe.github.io/0o/?omarkoxe_redirect=1";
             } else {
                 localStorage.setItem("dontHTTPS", "1");
             }
