@@ -1,16 +1,16 @@
 <div align="center">
 
-# OMARKOXE
+# WebKitty
 
-<img src="includes/assets/icons/webkitty.svg" width="220" alt="OMARKOXE Logo">
+<img src="includes/assets/icons/webkitty.svg" width="220" alt="WebKitty Logo">
 
 **A modular collection of WebKit-based exploit chains for the PlayStation 4.**
 
 *(Formerly known as PSFree Enhanced)*
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
-[![GitHub issues](https://img.shields.io/github/issues/ArabPixel/OMARKOXE)](https://github.com/ArabPixel/OMARKOXE/issues)
-[![GitHub stars](https://img.shields.io/github/stars/ArabPixel/OMARKOXE)](https://github.com/ArabPixel/OMARKOXE/stargazers)
+[![GitHub issues](https://img.shields.io/github/issues/ArabPixel/WebKitty)](https://github.com/ArabPixel/WebKitty/issues)
+[![GitHub stars](https://img.shields.io/github/stars/ArabPixel/WebKitty)](https://github.com/ArabPixel/WebKitty/stargazers)
 
 [Features](#features) • [Firmware Compatibility](#supported-by-this-repository) • [Deployment](#deployment--hosting) • [Screenshots](#screenshots) • [Contributing](#contribution) • [Credits](#credits)
 
@@ -67,12 +67,12 @@ This table indicates firmware versions for which the *current version* of this r
 
 ### Option 1: Access via Remote Host
 Open the PS4 web browser and navigate directly http://webkitty.arabpixel.net/
-> In case the above link can not be resolved or similarly, you may want to attempt to use the following mirror of OMARKOXE: arabpixel.gitlab.io/OMARKOXE
+> In case the above link can not be resolved or similarly, you may want to attempt to use the following mirror of WebKitty: arabpixel.gitlab.io/WebKitty
 
 ### Option 2: Local Hosting (PC / PS4 Server)
 1. Clone the repository:
    ```bash
-   git clone https://github.com/ArabPixel/OMARKOXE.git
+   git clone https://github.com/ArabPixel/WebKitty.git
    ```
 2. Serve the directory using any standard Web server (e.g., Nginx, Apache, Python HTTP server, or **[PS4-Websrv](https://github.com/ArabPixel/ps4-websrv)**).
 3. Open the browser on your PS4, that's it!
@@ -159,10 +159,10 @@ Open the PS4 web browser and navigate directly http://webkitty.arabpixel.net/
 
 ## Contribution
 
-You can contribute to OMARKOXE by:
+You can contribute to WebKitty by:
 - Creating pull requests for new translations in the [`languages` folder](includes/js/languages).
 - Modifying, updating, or implementing new host features.
-- Reporting bugs or suggesting enhancements via [issues](https://github.com/ArabPixel/OMARKOXE/issues/new).
+- Reporting bugs or suggesting enhancements via [issues](https://github.com/ArabPixel/WebKitty/issues/new).
 - In case your PR has edits inside `jailbreak.js` file, do not forget to generate `jailbreak-legacy.js` by typing
 ```
 npm install # in case you didn't install them already.
@@ -187,7 +187,7 @@ AGPL-3.0-or-later (see [LICENSE](LICENSE)). Part of this repo belongs to the gro
 - **Egycnq:** Porting Netctrl to slopkit.
 - **Feyzee61:** For the PSFree lapse bundle (single file) and 6.7x exploit implementations.
 - **Fire30:** For Bad Hoist userland exploit.
-- **GattoDev:** For the OMARKOXE logo.
+- **GattoDev:** For the WebKitty logo.
 - **Jordy and Sonic-Iso:** Original Slopkit project.
 - **Nathan Fargo and ufm42:** For CSSFontFace userland exploit.
 - **Payload developers:** For their payloads.
