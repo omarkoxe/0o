@@ -101,56 +101,107 @@ function updateJbStats(attempt, isSuccess, revert) {
     }
 }
 
-// Prepare audio during the user's first interaction so later playback is less likely to be blocked.
+// OMARKOXE voice feedback.
+// WebKit may block sound until the visitor explicitly enables it with a real click.
+// The enable button plays a short test so the visitor can confirm audio works.
 (function () {
-    function prepareOmarKoxeVoice() {
-        if (window.__omarKoxeVoiceAudio) return;
-        var audio = new Audio('./includes/audio/omarkoxe-jailbroken.mp3');
-        audio.preload = 'auto';
-        audio.volume = 1.0;
-        window.__omarKoxeVoiceAudio = audio;
-        try {
-            audio.muted = true;
-            var p = audio.play();
-            if (p && typeof p.then === 'function') {
-                p.then(function () { audio.pause(); audio.currentTime = 0; audio.muted = false; })
-                 .catch(function () { audio.muted = false; });
-            } else {
-                audio.pause(); audio.currentTime = 0; audio.muted = false;
-            }
-        } catch (e) { audio.muted = false; }
-    }
-    ['click', 'touchstart', 'keydown'].forEach(function (eventName) {
-        document.addEventListener(eventName, prepareOmarKoxeVoice, { once: true, capture: true });
-    });
-})();
+    var audioPath = './includes/audio/omarkoxe-jailbroken.mp3';
 
-// Play the OMARKOXE voice once after a successful jailbreak notification.
-window.playOmarKoxeVoice = function () {
-    try {
-        if (window.__omarKoxeVoicePlayed) return;
-        var audio = window.__omarKoxeVoiceAudio || new Audio('./includes/audio/omarkoxe-jailbroken.mp3');
-        window.__omarKoxeVoiceAudio = audio;
-        audio.muted = false;
-        audio.volume = 1.0;
-        audio.currentTime = 0;
-        var result = audio.play();
-        if (result && typeof result.catch === 'function') {
-            result.catch(function (err) {
-                window.__omarKoxeVoicePlayed = false;
-                console.warn('OMARKOXE voice playback was blocked:', err);
-            });
+    function getVoiceAudio() {
+        if (!window.__omarKoxeVoiceAudio) {
+            window.__omarKoxeVoiceAudio = new Audio(audioPath);
+            window.__omarKoxeVoiceAudio.preload = 'auto';
+            window.__omarKoxeVoiceAudio.volume = 1;
         }
-        window.__omarKoxeVoicePlayed = true;
-    } catch (e) {
-        window.__omarKoxeVoicePlayed = false;
-        console.warn('OMARKOXE voice playback failed:', e);
+        return window.__omarKoxeVoiceAudio;
     }
-};
+
+    function setVoiceButtonText(text) {
+        var button = document.getElementById('omarKoxeVoiceEnable');
+        if (button) button.textContent = text;
+    }
+
+    function playVoiceFromUserClick() {
+        var audio = getVoiceAudio();
+        try { audio.pause(); audio.currentTime = 0; } catch (e) {}
+        var result;
+        try {
+            // This call is made directly inside the trusted click handler.
+            result = audio.play();
+        } catch (err) {
+            setVoiceButtonText('Enable voice - tap to retry');
+            console.warn('OMARKOXE voice test failed:', err);
+            return;
+        }
+        if (result && typeof result.then === 'function') {
+            result.then(function () {
+                window.__omarKoxeVoiceEnabled = true;
+                setVoiceButtonText('OMARKOXE voice enabled ✓');
+            }).catch(function (err) {
+                window.__omarKoxeVoiceEnabled = false;
+                setVoiceButtonText('Enable voice - tap to retry');
+                console.warn('OMARKOXE voice was blocked:', err);
+            });
+        } else {
+            window.__omarKoxeVoiceEnabled = true;
+            setVoiceButtonText('OMARKOXE voice enabled ✓');
+        }
+    }
+
+    function installVoiceButton() {
+        if (!document.body || document.getElementById('omarKoxeVoiceEnable')) return;
+        var button = document.createElement('button');
+        button.id = 'omarKoxeVoiceEnable';
+        button.type = 'button';
+        button.textContent = 'Enable OMARKOXE voice';
+        button.setAttribute('aria-label', 'Enable and test OMARKOXE voice');
+        button.style.cssText = [
+            'position:fixed',
+            'right:14px',
+            'bottom:14px',
+            'z-index:2147483000',
+            'padding:10px 14px',
+            'border:1px solid #c9a64b',
+            'border-radius:8px',
+            'background:rgba(12,12,12,.94)',
+            'color:#e7c568',
+            'font:600 13px Arial,sans-serif',
+            'box-shadow:0 0 14px rgba(201,166,75,.35)',
+            'cursor:pointer'
+        ].join(';');
+        button.addEventListener('click', playVoiceFromUserClick, false);
+        document.body.appendChild(button);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', installVoiceButton, { once: true });
+    } else {
+        installVoiceButton();
+    }
+
+    // Called only after a successful jailbreak. If audio permission has been
+    // granted by the button, replay the voice; otherwise attempt once and let
+    // the button provide a user-gesture fallback if WebKit blocks autoplay.
+    window.playOmarKoxeVoice = function () {
+        var audio = getVoiceAudio();
+        try { audio.pause(); audio.currentTime = 0; } catch (e) {}
+        try {
+            var result = audio.play();
+            if (result && typeof result.catch === 'function') {
+                result.catch(function (err) {
+                    console.warn('OMARKOXE success voice could not autoplay:', err);
+                    setVoiceButtonText('Tap to enable OMARKOXE voice');
+                });
+            }
+        } catch (err) {
+            console.warn('OMARKOXE success voice failed:', err);
+            setVoiceButtonText('Tap to enable OMARKOXE voice');
+        }
+    };
+})();
 
 // Called by exploit implementations after a successful jailbreak.
 function jailbreakSuccess(statusMessage) {
-    // Play the brand voice from the shared success handler, not from kernel code.
     if (typeof window.playOmarKoxeVoice === 'function') {
         window.playOmarKoxeVoice();
     }
