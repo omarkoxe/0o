@@ -101,6 +101,22 @@ function updateJbStats(attempt, isSuccess, revert) {
     }
 }
 
+// Play the OMARKOXE success voice when the jailbreak notification is shown.
+function playOmarKoxeVoice() {
+    try {
+        if (window.__omarKoxeVoicePlayed) return;
+        window.__omarKoxeVoicePlayed = true;
+        var voice = new Audio('includes/audio/omarkoxe-jailbroken.mp3');
+        voice.volume = 1.0;
+        var result = voice.play();
+        if (result && typeof result.catch === 'function') {
+            result.catch(function () { window.__omarKoxeVoicePlayed = false; });
+        }
+    } catch (e) {
+        window.__omarKoxeVoicePlayed = false;
+    }
+}
+
 // Called by exploit implementations after a successful jailbreak.
 function jailbreakSuccess(statusMessage) {
     if (document && document.body) document.body.classList.add('ok-jailbroken');
