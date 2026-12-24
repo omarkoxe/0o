@@ -897,6 +897,11 @@
                 if (sessionStorage.getItem('okJailbrokenView') === '1') {
                     document.body.classList.add('ok-jailbroken');
                     sessionStorage.removeItem('okJailbrokenView');
+                    // Also play the existing OMARKOXE voice when the post-jailbreak
+                    // page (the page showing the Jailbroken branding) opens.
+                    if (typeof window.playOmarKoxeVoice === 'function') {
+                        window.playOmarKoxeVoice();
+                    }
                 }
             } catch (e) {}
             if (window.abortLoading) return;
