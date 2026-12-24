@@ -897,8 +897,8 @@
                 if (sessionStorage.getItem('okJailbrokenView') === '1') {
                     document.body.classList.add('ok-jailbroken');
                     sessionStorage.removeItem('okJailbrokenView');
-                    // Also play the existing OMARKOXE voice when the post-jailbreak
-                    // page (the page showing the Jailbroken branding) opens.
+                    // Start the existing recording as soon as the branded
+                    // Jailbroken index page is opened; do not wait for animation.
                     if (typeof window.playOmarKoxeVoice === 'function') {
                         window.playOmarKoxeVoice();
                     }
