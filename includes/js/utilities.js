@@ -178,52 +178,50 @@ function updateJbStats(attempt, isSuccess, revert) {
         document.body.appendChild(button);
     }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', installVoiceButton, { once: true });
-    } else {
+    // Start the voice as soon as the exploit page itself is opened.
+    // Keep a manual fallback only if the PS4 browser blocks autoplay.
+    window.playOmarKoxeVoice = function () {
+        var audio = getVoiceAudio();
+        try { audio.pause(); audio.currentTime = 0; } catch (e) {}
+        try {
+            var result = audio.play();
+            if (result && typeof result.then === 'function') {
+                result.then(function () {
+                    window.__omarKoxeVoiceStarted = true;
+                }).catch(function (err) {
+                    console.warn('OMARKOXE page-open voice was blocked:', err);
+                    setVoiceButtonText('Tap to enable OMARKOXE voice');
+                    var button = document.getElementById('omarKoxeVoiceEnable');
+                    if (button) button.style.display = 'block';
+                });
+            } else {
+                window.__omarKoxeVoiceStarted = true;
+            }
+        } catch (err) {
+            console.warn('OMARKOXE page-open voice failed:', err);
+            setVoiceButtonText('Tap to enable OMARKOXE voice');
+            var button = document.getElementById('omarKoxeVoiceEnable');
+            if (button) button.style.display = 'block';
+        }
+    };
+
+    function startVoiceOnPageOpen() {
         installVoiceButton();
+        var button = document.getElementById('omarKoxeVoiceEnable');
+        if (button) button.style.display = 'none';
+        window.playOmarKoxeVoice();
     }
 
-    // Play the voice and wait for it to finish before showing the system
-    // jailbreak notification (which may close the PS4 browser).
-    window.playOmarKoxeVoiceAndWait = function () {
-        return new Promise(function (resolve) {
-            var audio = getVoiceAudio();
-            var finished = false;
-            var timer;
-            function done() {
-                if (finished) return;
-                finished = true;
-                if (timer) clearTimeout(timer);
-                audio.removeEventListener('ended', done, false);
-                audio.removeEventListener('error', done, false);
-                resolve();
-            }
-            try { audio.pause(); audio.currentTime = 0; } catch (e) {}
-            audio.addEventListener('ended', done, false);
-            audio.addEventListener('error', done, false);
-            // Never hold up the jailbreak flow if playback is unsupported.
-            timer = setTimeout(done, 8000);
-            try {
-                var result = audio.play();
-                if (result && typeof result.then === 'function') {
-                    result.catch(function (err) {
-                        console.warn('OMARKOXE success voice could not autoplay:', err);
-                        setVoiceButtonText('Tap to enable OMARKOXE voice');
-                        done();
-                    });
-                }
-            } catch (err) {
-                console.warn('OMARKOXE success voice failed:', err);
-                setVoiceButtonText('Tap to enable OMARKOXE voice');
-                done();
-            }
-        });
-    };
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startVoiceOnPageOpen, { once: true });
+    } else {
+        startVoiceOnPageOpen();
+    }
 })();
 
 // Called by exploit implementations after a successful jailbreak.
 function jailbreakSuccess(statusMessage) {
+    // Voice is started when this page opens; do not replay it after jailbreak.
     if (document && document.body) document.body.classList.add('ok-jailbroken');
     try { sessionStorage.setItem('okJailbrokenView', '1'); } catch (e) {}
     var isBinLoader = storage.session.getBoolean('binloader', false);

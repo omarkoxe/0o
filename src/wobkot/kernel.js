@@ -648,12 +648,9 @@ async function kernel_main() {
   if (fn.setuid.invoke(0) === -1) {
     jailbreak();
 
-    await post_jailbreak();
+    notify('Jailbroken !! by OMAR KOXE');
 
-    if (typeof window.playOmarKoxeVoiceAndWait === 'function') {
-      await window.playOmarKoxeVoiceAndWait();
-    }
-    notify('Jailbroken !! By OmarKoxe');
+    await post_jailbreak();
   }else {
     await load_payload();
   }
