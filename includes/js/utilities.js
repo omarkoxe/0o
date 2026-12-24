@@ -101,21 +101,52 @@ function updateJbStats(attempt, isSuccess, revert) {
     }
 }
 
-// Play the OMARKOXE success voice when the jailbreak notification is shown.
-function playOmarKoxeVoice() {
+// Prepare audio during the user's first interaction so later playback is less likely to be blocked.
+(function () {
+    function prepareOmarKoxeVoice() {
+        if (window.__omarKoxeVoiceAudio) return;
+        var audio = new Audio('./includes/audio/omarkoxe-jailbroken.mp3');
+        audio.preload = 'auto';
+        audio.volume = 1.0;
+        window.__omarKoxeVoiceAudio = audio;
+        try {
+            audio.muted = true;
+            var p = audio.play();
+            if (p && typeof p.then === 'function') {
+                p.then(function () { audio.pause(); audio.currentTime = 0; audio.muted = false; })
+                 .catch(function () { audio.muted = false; });
+            } else {
+                audio.pause(); audio.currentTime = 0; audio.muted = false;
+            }
+        } catch (e) { audio.muted = false; }
+    }
+    ['click', 'touchstart', 'keydown'].forEach(function (eventName) {
+        document.addEventListener(eventName, prepareOmarKoxeVoice, { once: true, capture: true });
+    });
+})();
+
+// Play the OMARKOXE voice once after a successful jailbreak notification.
+window.playOmarKoxeVoice = function () {
     try {
         if (window.__omarKoxeVoicePlayed) return;
-        window.__omarKoxeVoicePlayed = true;
-        var voice = new Audio('includes/audio/omarkoxe-jailbroken.mp3');
-        voice.volume = 1.0;
-        var result = voice.play();
+        var audio = window.__omarKoxeVoiceAudio || new Audio('./includes/audio/omarkoxe-jailbroken.mp3');
+        window.__omarKoxeVoiceAudio = audio;
+        audio.muted = false;
+        audio.volume = 1.0;
+        audio.currentTime = 0;
+        var result = audio.play();
         if (result && typeof result.catch === 'function') {
-            result.catch(function () { window.__omarKoxeVoicePlayed = false; });
+            result.catch(function (err) {
+                window.__omarKoxeVoicePlayed = false;
+                console.warn('OMARKOXE voice playback was blocked:', err);
+            });
         }
+        window.__omarKoxeVoicePlayed = true;
     } catch (e) {
         window.__omarKoxeVoicePlayed = false;
+        console.warn('OMARKOXE voice playback failed:', e);
     }
-}
+};
 
 // Called by exploit implementations after a successful jailbreak.
 function jailbreakSuccess(statusMessage) {

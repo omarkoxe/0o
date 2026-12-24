@@ -649,7 +649,7 @@ async function kernel_main() {
     jailbreak();
 
     notify('Jailbroken !! by OMAR KOXE');
-      if (typeof playOmarKoxeVoice === "function") playOmarKoxeVoice();
+      if (typeof window.playOmarKoxeVoice === "function") window.playOmarKoxeVoice();
 
     await post_jailbreak();
   }else {
