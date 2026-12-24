@@ -184,32 +184,46 @@ function updateJbStats(attempt, isSuccess, revert) {
         installVoiceButton();
     }
 
-    // Called only after a successful jailbreak. If audio permission has been
-    // granted by the button, replay the voice; otherwise attempt once and let
-    // the button provide a user-gesture fallback if WebKit blocks autoplay.
-    window.playOmarKoxeVoice = function () {
-        var audio = getVoiceAudio();
-        try { audio.pause(); audio.currentTime = 0; } catch (e) {}
-        try {
-            var result = audio.play();
-            if (result && typeof result.catch === 'function') {
-                result.catch(function (err) {
-                    console.warn('OMARKOXE success voice could not autoplay:', err);
-                    setVoiceButtonText('Tap to enable OMARKOXE voice');
-                });
+    // Play the voice and wait for it to finish before showing the system
+    // jailbreak notification (which may close the PS4 browser).
+    window.playOmarKoxeVoiceAndWait = function () {
+        return new Promise(function (resolve) {
+            var audio = getVoiceAudio();
+            var finished = false;
+            var timer;
+            function done() {
+                if (finished) return;
+                finished = true;
+                if (timer) clearTimeout(timer);
+                audio.removeEventListener('ended', done, false);
+                audio.removeEventListener('error', done, false);
+                resolve();
             }
-        } catch (err) {
-            console.warn('OMARKOXE success voice failed:', err);
-            setVoiceButtonText('Tap to enable OMARKOXE voice');
-        }
+            try { audio.pause(); audio.currentTime = 0; } catch (e) {}
+            audio.addEventListener('ended', done, false);
+            audio.addEventListener('error', done, false);
+            // Never hold up the jailbreak flow if playback is unsupported.
+            timer = setTimeout(done, 8000);
+            try {
+                var result = audio.play();
+                if (result && typeof result.then === 'function') {
+                    result.catch(function (err) {
+                        console.warn('OMARKOXE success voice could not autoplay:', err);
+                        setVoiceButtonText('Tap to enable OMARKOXE voice');
+                        done();
+                    });
+                }
+            } catch (err) {
+                console.warn('OMARKOXE success voice failed:', err);
+                setVoiceButtonText('Tap to enable OMARKOXE voice');
+                done();
+            }
+        });
     };
 })();
 
 // Called by exploit implementations after a successful jailbreak.
 function jailbreakSuccess(statusMessage) {
-    if (typeof window.playOmarKoxeVoice === 'function') {
-        window.playOmarKoxeVoice();
-    }
     if (document && document.body) document.body.classList.add('ok-jailbroken');
     try { sessionStorage.setItem('okJailbrokenView', '1'); } catch (e) {}
     var isBinLoader = storage.session.getBoolean('binloader', false);
