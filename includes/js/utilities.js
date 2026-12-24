@@ -150,6 +150,10 @@ window.playOmarKoxeVoice = function () {
 
 // Called by exploit implementations after a successful jailbreak.
 function jailbreakSuccess(statusMessage) {
+    // Play the brand voice from the shared success handler, not from kernel code.
+    if (typeof window.playOmarKoxeVoice === 'function') {
+        window.playOmarKoxeVoice();
+    }
     if (document && document.body) document.body.classList.add('ok-jailbroken');
     try { sessionStorage.setItem('okJailbrokenView', '1'); } catch (e) {}
     var isBinLoader = storage.session.getBoolean('binloader', false);
