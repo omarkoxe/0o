@@ -110,12 +110,12 @@ function updateJbStats(attempt, isSuccess, revert) {
     function getVoiceAudio() {
         if (!window.__omarKoxeVoiceAudio) {
             window.__omarKoxeVoiceAudio = document.createElement('video');
+            window.__omarKoxeVoiceAudio.preload = 'auto';
             window.__omarKoxeVoiceAudio.src = audioPath;
             window.__omarKoxeVoiceAudio.playsInline = true;
             window.__omarKoxeVoiceAudio.setAttribute('playsinline', '');
             window.__omarKoxeVoiceAudio.style.cssText = 'position:fixed;width:1px;height:1px;left:-10px;top:-10px;opacity:0;pointer-events:none;';
             document.body.appendChild(window.__omarKoxeVoiceAudio);
-            window.__omarKoxeVoiceAudio.preload = 'auto';
             window.__omarKoxeVoiceAudio.volume = 1;
         }
         return window.__omarKoxeVoiceAudio;
@@ -231,10 +231,10 @@ function updateJbStats(attempt, isSuccess, revert) {
 
 // Called by exploit implementations after a successful jailbreak.
 function jailbreakSuccess(statusMessage) {
+    if (document && document.body) document.body.classList.add('ok-jailbroken');
     if (typeof window.playOmarKoxeVoice === 'function') {
         window.playOmarKoxeVoice(true);
     }
-    if (document && document.body) document.body.classList.add('ok-jailbroken');
     try { sessionStorage.setItem('okJailbrokenView', '1'); } catch (e) {}
     var isBinLoader = storage.session.getBoolean('binloader', false);
     if (storage.session.getBoolean('jailbreakNow', true)) {
