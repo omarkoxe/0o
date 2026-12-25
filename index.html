@@ -905,42 +905,6 @@
             }
         });
     </script>
-
-    <!-- OMARKOXE: start the page-open sound as soon as this page is opened. -->
-    <audio id="okPageOpenAudio" preload="auto" autoplay playsinline>
-        <source src="./includes/audio/omarkoxe-jailbroken.mp3" type="audio/mpeg">
-    </audio>
-    <script>
-        (function () {
-            var audio = document.getElementById('okPageOpenAudio');
-            if (!audio) return;
-
-            audio.volume = 1;
-
-            function startPageOpenAudio() {
-                if (!audio.paused) return;
-                try {
-                    var playAttempt = audio.play();
-                    if (playAttempt && typeof playAttempt.catch === 'function') {
-                        playAttempt.catch(function () {
-                            // Some browsers block autoplay until the first user interaction.
-                            // Retry only as a fallback; the initial play is attempted immediately.
-                            var retry = function () {
-                                audio.play().catch(function () {});
-                                document.removeEventListener('click', retry, true);
-                                document.removeEventListener('keydown', retry, true);
-                            };
-                            document.addEventListener('click', retry, true);
-                            document.addEventListener('keydown', retry, true);
-                        });
-                    }
-                } catch (e) {}
-            }
-
-            startPageOpenAudio();
-        })();
-    </script>
-
 </body>
 
 </html>

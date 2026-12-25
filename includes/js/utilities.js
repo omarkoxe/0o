@@ -101,40 +101,115 @@ function updateJbStats(attempt, isSuccess, revert) {
     }
 }
 
-// OMARKOXE voice: attempt playback as soon as the main page opens.
-// Browsers may block autoplay unless audio playback is permitted by their policy.
+// OMARKOXE voice feedback.
+// WebKit may block sound until the visitor explicitly enables it with a real click.
+// The enable button plays a short test so the visitor can confirm audio works.
 (function () {
-    var audioPath = './includes/audio/omarkoxe-jailbroken.mp3';
-    var pageOpenAudio = null;
+    var audioPath = './includes/audio/omarkoxe-jailbroken.mp4';
 
-    function playPageOpenVoice() {
-        if (pageOpenAudio) return;
-        pageOpenAudio = new Audio(audioPath);
-        pageOpenAudio.preload = 'auto';
-        pageOpenAudio.volume = 1;
+    function getVoiceAudio() {
+        if (!window.__omarKoxeVoiceAudio) {
+            window.__omarKoxeVoiceAudio = document.createElement('video');
+            window.__omarKoxeVoiceAudio.src = audioPath;
+            window.__omarKoxeVoiceAudio.playsInline = true;
+            window.__omarKoxeVoiceAudio.setAttribute('playsinline', '');
+            window.__omarKoxeVoiceAudio.style.cssText = 'position:fixed;width:1px;height:1px;left:-10px;top:-10px;opacity:0;pointer-events:none;';
+            document.body.appendChild(window.__omarKoxeVoiceAudio);
+            window.__omarKoxeVoiceAudio.preload = 'auto';
+            window.__omarKoxeVoiceAudio.volume = 1;
+        }
+        return window.__omarKoxeVoiceAudio;
+    }
+
+    function setVoiceButtonText(text) {
+        var button = document.getElementById('omarKoxeVoiceEnable');
+        if (button) button.textContent = text;
+    }
+
+    function playVoiceFromUserClick() {
+        var audio = getVoiceAudio();
+        try { audio.pause(); audio.currentTime = 0; } catch (e) {}
         var result;
         try {
-            result = pageOpenAudio.play();
+            // This call is made directly inside the trusted click handler.
+            result = audio.play();
         } catch (err) {
-            console.warn('OMARKOXE page-open voice was blocked:', err);
+            setVoiceButtonText('Enable voice - tap to retry');
+            console.warn('OMARKOXE voice test failed:', err);
             return;
         }
-        if (result && typeof result.catch === 'function') {
-            result.catch(function (err) {
-                console.warn('OMARKOXE page-open voice was blocked by browser autoplay policy:', err);
+        if (result && typeof result.then === 'function') {
+            result.then(function () {
+                window.__omarKoxeVoiceEnabled = true;
+                setVoiceButtonText('OMARKOXE voice enabled ✓');
+            }).catch(function (err) {
+                window.__omarKoxeVoiceEnabled = false;
+                setVoiceButtonText('Enable voice - tap to retry');
+                console.warn('OMARKOXE voice was blocked:', err);
             });
+        } else {
+            window.__omarKoxeVoiceEnabled = true;
+            setVoiceButtonText('OMARKOXE voice enabled ✓');
         }
+    }
+
+    function installVoiceButton() {
+        if (!document.body || document.getElementById('omarKoxeVoiceEnable')) return;
+        var button = document.createElement('button');
+        button.id = 'omarKoxeVoiceEnable';
+        button.type = 'button';
+        button.textContent = 'Enable OMARKOXE voice';
+        button.setAttribute('aria-label', 'Enable and test OMARKOXE voice');
+        button.style.cssText = [
+            'position:fixed',
+            'right:14px',
+            'bottom:14px',
+            'z-index:2147483000',
+            'padding:10px 14px',
+            'border:1px solid #c9a64b',
+            'border-radius:8px',
+            'background:rgba(12,12,12,.94)',
+            'color:#e7c568',
+            'font:600 13px Arial,sans-serif',
+            'box-shadow:0 0 14px rgba(201,166,75,.35)',
+            'cursor:pointer'
+        ].join(';');
+        button.addEventListener('click', playVoiceFromUserClick, false);
+        document.body.appendChild(button);
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', playPageOpenVoice, { once: true });
+        document.addEventListener('DOMContentLoaded', installVoiceButton, { once: true });
     } else {
-        playPageOpenVoice();
+        installVoiceButton();
     }
+
+    // Called only after a successful jailbreak. If audio permission has been
+    // granted by the button, replay the voice; otherwise attempt once and let
+    // the button provide a user-gesture fallback if WebKit blocks autoplay.
+    window.playOmarKoxeVoice = function () {
+        var audio = getVoiceAudio();
+        try { audio.pause(); audio.currentTime = 0; } catch (e) {}
+        try {
+            var result = audio.play();
+            if (result && typeof result.catch === 'function') {
+                result.catch(function (err) {
+                    console.warn('OMARKOXE success voice could not autoplay:', err);
+                    setVoiceButtonText('Tap to enable OMARKOXE voice');
+                });
+            }
+        } catch (err) {
+            console.warn('OMARKOXE success voice failed:', err);
+            setVoiceButtonText('Tap to enable OMARKOXE voice');
+        }
+    };
 })();
 
 // Called by exploit implementations after a successful jailbreak.
 function jailbreakSuccess(statusMessage) {
+    if (typeof window.playOmarKoxeVoice === 'function') {
+        window.playOmarKoxeVoice();
+    }
     if (document && document.body) document.body.classList.add('ok-jailbroken');
     try { sessionStorage.setItem('okJailbrokenView', '1'); } catch (e) {}
     var isBinLoader = storage.session.getBoolean('binloader', false);
