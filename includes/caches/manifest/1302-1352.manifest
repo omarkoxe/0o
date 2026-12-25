@@ -1,5 +1,5 @@
 CACHE MANIFEST
-#-omarkoxe-vvip-5
+#-omarkoxe-vvip-6
 # Generated on 2026-12-09
 
 CACHE:
@@ -105,6 +105,8 @@ CACHE:
 ../../../src/kpatches/1302.bin
 ../../../src/kpatches/1350.bin
 ../../../src/kpatches/1352.bin
+
+../../../includes/audio/omarkoxe-jailbroken.mp4
 
 NETWORK:
 *
