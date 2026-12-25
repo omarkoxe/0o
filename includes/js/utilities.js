@@ -231,10 +231,12 @@ function updateJbStats(attempt, isSuccess, revert) {
 
 // Called by exploit implementations after a successful jailbreak.
 function jailbreakSuccess(statusMessage) {
-    if (document && document.body) document.body.classList.add('ok-jailbroken');
+    // Start the already-preloaded voice immediately before revealing the final screen.
+    // This minimizes the visible/audio gap; actual output timing still depends on WebKit decoding.
     if (typeof window.playOmarKoxeVoice === 'function') {
         window.playOmarKoxeVoice(true);
     }
+    if (document && document.body) document.body.classList.add('ok-jailbroken');
     try { sessionStorage.setItem('okJailbrokenView', '1'); } catch (e) {}
     var isBinLoader = storage.session.getBoolean('binloader', false);
     if (storage.session.getBoolean('jailbreakNow', true)) {
