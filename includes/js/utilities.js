@@ -105,14 +105,12 @@ function updateJbStats(attempt, isSuccess, revert) {
 // WebKit may block sound until the visitor explicitly enables it with a real click.
 // The enable button plays a short test so the visitor can confirm audio works.
 (function () {
-    var audioPath = './includes/audio/omarkoxe-jailbroken.mp4';
+    var audioPath = './includes/audio/omarkoxe-jailbroken.mp3';
 
     function getVoiceAudio() {
         if (!window.__omarKoxeVoiceAudio) {
-            window.__omarKoxeVoiceAudio = document.createElement('video');
+            window.__omarKoxeVoiceAudio = document.createElement('audio');
             window.__omarKoxeVoiceAudio.src = audioPath;
-            window.__omarKoxeVoiceAudio.playsInline = true;
-            window.__omarKoxeVoiceAudio.setAttribute('playsinline', '');
             window.__omarKoxeVoiceAudio.style.cssText = 'position:fixed;width:1px;height:1px;left:-10px;top:-10px;opacity:0;pointer-events:none;';
             document.body.appendChild(window.__omarKoxeVoiceAudio);
             window.__omarKoxeVoiceAudio.preload = 'auto';
@@ -178,22 +176,48 @@ function updateJbStats(attempt, isSuccess, revert) {
         document.body.appendChild(button);
     }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', installVoiceButton, { once: true });
-    } else {
+    function startVoiceOnPageOpen() {
         installVoiceButton();
+        var audio = getVoiceAudio();
+        audio.load();
+        try {
+            var result = audio.play();
+            if (result && typeof result.then === 'function') {
+                result.then(function () {
+                    window.__omarKoxeVoiceEnabled = true;
+                    window.__omarKoxeVoicePlayedOnOpen = true;
+                    setVoiceButtonText('OMARKOXE voice enabled ✓');
+                }).catch(function (err) {
+                    // PS4 WebKit may require a real user gesture before audio can play.
+                    setVoiceButtonText('Tap to enable OMARKOXE voice');
+                    console.warn('OMARKOXE page-open autoplay was blocked:', err);
+                });
+            }
+        } catch (err) {
+            setVoiceButtonText('Tap to enable OMARKOXE voice');
+            console.warn('OMARKOXE page-open voice failed:', err);
+        }
     }
 
-    // Called only after a successful jailbreak. If audio permission has been
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startVoiceOnPageOpen, { once: true });
+    } else {
+        startVoiceOnPageOpen();
+    }
+
+    // Called after a successful jailbreak. Avoid replaying if the page-open
     // granted by the button, replay the voice; otherwise attempt once and let
     // the button provide a user-gesture fallback if WebKit blocks autoplay.
     window.playOmarKoxeVoice = function () {
+        if (window.__omarKoxeVoicePlayedOnOpen) return;
         var audio = getVoiceAudio();
         try { audio.pause(); audio.currentTime = 0; } catch (e) {}
         try {
             var result = audio.play();
-            if (result && typeof result.catch === 'function') {
-                result.catch(function (err) {
+            if (result && typeof result.then === 'function') {
+                result.then(function () {
+                    window.__omarKoxeVoicePlayedOnOpen = true;
+                }).catch(function (err) {
                     console.warn('OMARKOXE success voice could not autoplay:', err);
                     setVoiceButtonText('Tap to enable OMARKOXE voice');
                 });
