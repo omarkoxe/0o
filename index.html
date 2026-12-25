@@ -897,6 +897,9 @@
                 if (sessionStorage.getItem('okJailbrokenView') === '1') {
                     document.body.classList.add('ok-jailbroken');
                     sessionStorage.removeItem('okJailbrokenView');
+                    if (typeof window.playOmarKoxeVoice === 'function') {
+                        window.playOmarKoxeVoice(true);
+                    }
                 }
             } catch (e) {}
             if (window.abortLoading) return;

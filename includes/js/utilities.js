@@ -210,8 +210,8 @@ function updateJbStats(attempt, isSuccess, revert) {
     // Called after a successful jailbreak. If page-open playback already worked,
     // granted by the button, replay the voice; otherwise attempt once and let
     // the button provide a user-gesture fallback if WebKit blocks autoplay.
-    window.playOmarKoxeVoice = function () {
-        if (window.__omarKoxeVoicePlayedOnOpen) return;
+    window.playOmarKoxeVoice = function (forceReplay) {
+        if (window.__omarKoxeVoicePlayedOnOpen && !forceReplay) return;
         var audio = getVoiceAudio();
         try { audio.pause(); audio.currentTime = 0; } catch (e) {}
         try {
@@ -232,7 +232,7 @@ function updateJbStats(attempt, isSuccess, revert) {
 // Called by exploit implementations after a successful jailbreak.
 function jailbreakSuccess(statusMessage) {
     if (typeof window.playOmarKoxeVoice === 'function') {
-        window.playOmarKoxeVoice();
+        window.playOmarKoxeVoice(true);
     }
     if (document && document.body) document.body.classList.add('ok-jailbroken');
     try { sessionStorage.setItem('okJailbrokenView', '1'); } catch (e) {}
