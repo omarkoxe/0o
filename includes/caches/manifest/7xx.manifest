@@ -3,6 +3,8 @@ CACHE MANIFEST
 # Generated on 2026-12-09
 
 CACHE:
+../../../includes/audio/omarkoxe-jailbroken.mp4
+../../../includes/audio/omarkoxe-jailbroken.mp3
 ../../../includes/css/omarkoxe-vvip.css
 ../../../includes/css/cache.css
 ../../../includes/assets/omar-background.jpg
@@ -135,8 +137,6 @@ CACHE:
 ../../../src/cssfontface/ps4/userland.js
 ../../../src/kpatches/700.bin
 ../../../src/kpatches/750.bin
-
-../../../includes/audio/omarkoxe-jailbroken.mp4
 
 NETWORK:
 *

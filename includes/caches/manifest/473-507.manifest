@@ -3,6 +3,8 @@ CACHE MANIFEST
 # Generated on 2026-12-10
 
 CACHE:
+../../../includes/audio/omarkoxe-jailbroken.mp4
+../../../includes/audio/omarkoxe-jailbroken.mp3
 ../../../includes/css/omarkoxe-vvip.css
 ../../../includes/css/cache.css
 ../../../includes/assets/omar-background.jpg
@@ -97,8 +99,6 @@ CACHE:
 ../../../src/bpf-double-free/userland.js
 ../../../src/bpf-double-free/webkitExploit_haveABadTime.js
 ../../../src/bpf-double-free/webkitExploit_stackUnitializedRead.js
-
-../../../includes/audio/omarkoxe-jailbroken.mp4
 
 NETWORK:
 *
